@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- 用药提醒接收器 -->
+        <receiver android:name="com.itcast.lib_remind.MedicineReceiver" />
+
+        <!-- 夜间休息提醒接收器 -->
+        <receiver android:name="com.itcast.lib_remind.NightRestReceiver" />
+
+        <!-- 通用提醒接收器 -->
+        <receiver android:name="com.itcast.lib_remind.ReminderReceiver" />
+
+        <!-- 计步相关接收器 -->
+        <receiver android:name="com.itcast.lib_remind.SleepStateReceiver" />
+        <receiver android:name="com.itcast.lib_remind.StepCheckReceiver" />
+
+        <!-- 周报提醒接收器 -->
+        <receiver android:name="com.itcast.lib_remind.WeeklyReportReceiver" />
+    </application>
+</manifest>

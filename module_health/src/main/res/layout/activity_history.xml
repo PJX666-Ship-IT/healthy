@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#f8f9fa"
+    android:padding="24dp">
+
+    <!-- 顶部标题栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:text="← 返回"
+            android:textSize="22sp"
+            android:textColor="#333333"
+            android:background="#f1f5f9"/>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="血压血糖历史"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#2c3e50"/>
+    </LinearLayout>
+
+    <!-- 日期切换 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginTop="24dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/prev"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:text="前一天"
+            android:textSize="22sp"
+            android:textColor="#ffffff"
+            android:background="#3498db"/>
+
+        <TextView
+            android:id="@+id/tv_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2025-01-01"
+            android:textSize="24sp"
+            android:textColor="#333333"
+            android:layout_marginHorizontal="20dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="12dp"
+            android:background="#ffffff"/>
+
+        <Button
+            android:id="@+id/next"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:text="后一天"
+            android:textSize="22sp"
+            android:textColor="#ffffff"
+            android:background="#3498db"/>
+    </LinearLayout>
+
+    <!-- 历史记录展示 -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp">
+
+        <TextView
+            android:id="@+id/tv_record"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#ffffff"
+            android:padding="24dp"
+            android:textSize="24sp"
+            android:textColor="#333333"
+            android:lineSpacingMultiplier="1.4"/>
+    </ScrollView>
+
+</LinearLayout>

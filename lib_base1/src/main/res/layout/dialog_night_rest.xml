@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="35dp"
+    android:background="#f8f9fa"
+    android:gravity="center">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🌙 休息提醒"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:textColor="#2c3e50"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="夜深了，请早点休息，保证充足睡眠，有益身体健康"
+        android:textSize="24sp"
+        android:textColor="#333333"
+        android:gravity="center"
+        android:layout_marginTop="25dp"/>
+
+    <Button
+        android:id="@+id/btn_confirm"
+        android:layout_width="match_parent"
+        android:layout_height="75dp"
+        android:text="知道了"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#ffffff"
+        android:background="#2196F3"
+        android:layout_marginTop="35dp"/>
+
+</LinearLayout>

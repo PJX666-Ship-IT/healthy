@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#f8f9fa">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
+
+        <!-- 标题 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="添加用药提醒"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:textColor="#2c3e50"
+            android:layout_marginBottom="30dp"/>
+
+        <!-- 药物名称 -->
+        <EditText
+            android:id="@+id/et_medicine_name"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:hint="请输入药物名称"
+            android:textSize="24sp"
+            android:textColor="#333333"
+            android:paddingHorizontal="20dp"
+            android:background="@drawable/et_bg"
+            android:inputType="text"/>
+
+        <!-- 一次服用几粒 -->
+        <EditText
+            android:id="@+id/et_pill_num"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:hint="一次服用几粒"
+            android:textSize="24sp"
+            android:textColor="#333333"
+            android:paddingHorizontal="20dp"
+            android:background="@drawable/et_bg"
+            android:inputType="number"
+            android:layout_marginTop="20dp"/>
+
+        <!-- 选择提醒时间 -->
+        <Button
+            android:id="@+id/btn_select_time"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:text="点击选择提醒时间"
+            android:textSize="24sp"
+            android:textColor="#ffffff"
+            android:background="@drawable/btn_blue"
+            android:layout_marginTop="20dp"/>
+
+        <!-- 已选时段展示 -->
+        <TextView
+            android:id="@+id/tv_time_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="已选时段：暂无"
+            android:textSize="22sp"
+            android:textColor="#34495e"
+            android:padding="16dp"
+            android:background="@drawable/time_bg"
+            android:layout_marginTop="16dp"/>
+
+        <!-- 服用说明 -->
+        <EditText
+            android:id="@+id/et_desc"
+            android:layout_width="match_parent"
+            android:layout_height="130dp"
+            android:hint="服用说明（选填）"
+            android:textSize="24sp"
+            android:textColor="#333333"
+            android:gravity="top|left"
+            android:padding="20dp"
+            android:background="@drawable/et_bg"
+            android:layout_marginTop="20dp"/>
+
+        <!-- 保存按钮（大号、老人好点击） -->
+        <Button
+            android:id="@+id/btn_save"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:text="保存用药提醒"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#ffffff"
+            android:background="@drawable/btn_green"
+            android:layout_marginTop="35dp"/>
+
+        <!-- 取消按钮 -->
+        <Button
+            android:id="@+id/btn_cancel"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:text="取消"
+            android:textSize="24sp"
+            android:textColor="#ffffff"
+            android:background="@drawable/btn_gray"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp"/>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="30dp"
+    android:gravity="center"
+    android:background="#f8f9fa">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="健康APP登录"
+        android:textSize="42sp"
+        android:textStyle="bold"
+        android:textColor="#2c3e50"
+        android:layout_marginBottom="40dp"/>
+
+    <EditText
+        android:id="@+id/et_user"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:hint="请输入注册手机号"
+        android:textSize="24sp"
+        android:textColor="#333333"
+        android:paddingHorizontal="16dp"
+        android:background="#ffffff"/>
+
+    <EditText
+        android:id="@+id/et_pwd"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:hint="请输入密码"
+        android:inputType="textPassword"
+        android:textSize="24sp"
+        android:textColor="#333333"
+        android:paddingHorizontal="16dp"
+        android:layout_marginTop="16dp"
+        android:background="#ffffff"/>
+
+    <CheckBox
+        android:id="@+id/cb_remember"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="记住账号"
+        android:textSize="22sp"
+        android:layout_marginTop="10dp"/>
+
+    <CheckBox
+        android:id="@+id/cb_agreement"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="我已阅读并同意"
+        android:textSize="20sp"
+        android:layout_marginTop="5dp"/>
+
+    <!-- 可点击 服务协议 -->
+    <TextView
+        android:id="@+id/tv_agreement_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="《用户服务协议与隐私政策》"
+        android:textColor="#0066cc"
+        android:textSize="20sp"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <Button
+        android:id="@+id/btn_login"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="登录"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#ffffff"
+        android:background="#2ecc71"
+        android:layout_marginTop="20dp"/>
+
+    <Button
+        android:id="@+id/btn_reg"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="注册账号"
+        android:textSize="26sp"
+        android:textColor="#ffffff"
+        android:background="#95a5a6"
+        android:layout_marginTop="16dp"/>
+
+    <TextView
+        android:id="@+id/tv_forget"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="忘记密码？"
+        android:textColor="#0066cc"
+        android:textSize="22sp"
+        android:layout_marginTop="20dp"/>
+
+</LinearLayout>

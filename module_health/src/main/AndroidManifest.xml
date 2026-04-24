@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- 注册模块里的所有 Activity，写全类名 -->
+        <activity android:name="com.itcast.module_health.CallActivity" />
+        <activity android:name="com.itcast.module_health.DataActivity" />
+        <activity android:name="com.itcast.module_health.DoctorAdviceActivity" />
+        <activity android:name="com.itcast.module_health.HealthWeekHistoryActivity" />
+        <activity android:name="com.itcast.module_health.HistoryActivity" />
+        <activity android:name="com.itcast.module_health.RecordActivity" />
+    </application>
+</manifest>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="15dp"
+    android:background="#ffffff">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="📅 每日用药打卡"
+        android:textSize="24sp"
+        android:textStyle="bold"/>
+
+    <!-- 今日打卡显示块 -->
+    <LinearLayout
+        android:id="@+id/ll_today_check"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="12dp"
+        android:padding="15dp"
+        android:background="#EEEEEE">
+
+        <TextView
+            android:id="@+id/tv_today_state"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="今日未打卡"
+            android:textSize="22sp"
+            android:textColor="#888888"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="16dp"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp">
+            <View
+                android:id="@+id/today_gray"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="#EEEEEE"/>
+            <View
+                android:id="@+id/today_green"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="#EEEEEE"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 查看历史打卡按钮 -->
+    <Button
+        android:id="@+id/btn_look_history"
+        android:layout_width="wrap_content"
+        android:layout_height="55dp"
+        android:text="查看历史打卡记录"
+        android:textSize="20sp"
+        android:layout_marginTop="12dp"/>
+
+</LinearLayout>

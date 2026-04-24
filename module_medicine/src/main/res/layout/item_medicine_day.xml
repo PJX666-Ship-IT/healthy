@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_marginHorizontal="10dp"
+    android:layout_marginBottom="10dp"
+    android:background="#EEEEEE">
+
+    <!-- 日期 -->
+    <TextView
+        android:id="@+id/tv_day_date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:textColor="#666666"/>
+
+    <!-- 进度分色条：一半灰一半绿 / 全绿 / 全灰 -->
+    <LinearLayout
+        android:id="@+id/ll_progress_bar"
+        android:layout_width="match_parent"
+        android:layout_height="20dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp">
+
+        <View
+            android:id="@+id/view_gray"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="#4CAF50"/>
+
+        <View
+            android:id="@+id/view_green"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+
+            android:background="#EEEEEE"/>
+
+    </LinearLayout>
+
+    <!-- 打卡状态文字 -->
+    <TextView
+        android:id="@+id/tv_day_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="今日打卡已完成一半"
+        android:textSize="18sp"
+        android:layout_marginTop="8dp"
+        android:textColor="#999999"/>
+
+</LinearLayout>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#f8f9fa"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <Button
+                android:id="@+id/btn_back"
+                android:layout_width="wrap_content"
+                android:layout_height="60dp"
+                android:text="← 返回"
+                android:textSize="22sp"
+                android:textColor="#333333"
+                android:background="@drawable/btn_back_style"/>
+
+        </LinearLayout>
+
+
+        <!-- 标题 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📞 紧急联系人"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            android:textColor="#2c3e50"
+            android:gravity="center"
+            android:layout_marginTop="20dp"/>
+
+        <!-- 警告文字 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⚠️ 紧急求助，非必要勿触"
+            android:textColor="#E53935"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginVertical="16dp"/>
+
+        <!-- 手机号输入框（修复所有EditText警告） -->
+        <EditText
+            android:id="@+id/et_phone"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:hint="请输入子女手机号"
+            android:inputType="phone"
+            android:autofillHints="phone"
+            android:contentDescription="请输入子女手机号"
+            android:textSize="24sp"
+            android:textColor="#333333"
+            android:paddingHorizontal="20dp"
+            android:background="@drawable/input_style"/>
+
+        <!-- 添加按钮 -->
+        <Button
+            android:id="@+id/btn_add"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:text="添加联系人"
+            android:textSize="26sp"
+            android:textColor="#ffffff"
+            android:background="@drawable/btn_blue_style"
+            android:layout_marginTop="16dp"/>
+
+        <!-- 联系人列表标题 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="已添加联系人（点击拨打）"
+            android:textSize="24sp"
+            android:textColor="#34495e"
+            android:layout_marginTop="30dp"/>
+
+        <!-- 号码列表容器 -->
+        <LinearLayout
+            android:id="@+id/phone_list_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="12dp"/>
+
+        <!-- 一键呼叫所有（核心紧急按钮） -->
+        <Button
+            android:id="@+id/btn_call_all"
+            android:layout_width="match_parent"
+            android:layout_height="130dp"
+            android:text="🔥 一键依次呼叫所有联系人"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#ffffff"
+            android:background="@drawable/btn_red_style"
+            android:layout_marginTop="36dp"/>
+
+        <!-- 辅助说明 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="全部无人接听将自动拨打 120"
+            android:textSize="19sp"
+            android:textColor="#666666"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+</ScrollView>

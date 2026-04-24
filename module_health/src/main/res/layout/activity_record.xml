@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="30dp"
+    android:background="#f8f9fa">
+
+    <!-- 顶部：返回 + 历史记录 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:text="← 返回"
+            android:textSize="22sp"
+            android:textColor="#333333"
+            android:background="#f1f5f9"/>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+        <Button
+            android:id="@+id/btn_history"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:text="历史记录"
+            android:textSize="22sp"
+            android:textColor="#ffffff"
+            android:background="#3498db"/>
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🩸 血压血糖记录"
+        android:textSize="42sp"
+        android:textStyle="bold"
+        android:textColor="#2c3e50"
+        android:layout_marginTop="30dp"
+        android:layout_marginBottom="40dp"/>
+
+    <!-- 血压输入 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="收缩压（高压）"
+        android:textSize="26sp"
+        android:textColor="#333333"/>
+
+    <EditText
+        android:id="@+id/et_high_pressure"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:hint="例如：120"
+        android:inputType="number"
+        android:textSize="24sp"
+        android:textColor="#333333"
+        android:paddingHorizontal="16dp"
+        android:background="#ffffff"
+        android:layout_marginBottom="20dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="舒张压（低压）"
+        android:textSize="26sp"
+        android:textColor="#333333"/>
+
+    <EditText
+        android:id="@+id/et_low_pressure"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:hint="例如：80"
+        android:inputType="number"
+        android:textSize="24sp"
+        android:textColor="#333333"
+        android:paddingHorizontal="16dp"
+        android:background="#ffffff"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- 血糖输入 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="血糖值（mmol/L）"
+        android:textSize="26sp"
+        android:textColor="#333333"/>
+
+    <EditText
+        android:id="@+id/et_blood_sugar"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:hint="例如：5.6"
+        android:inputType="numberDecimal"
+        android:textSize="24sp"
+        android:textColor="#333333"
+        android:paddingHorizontal="16dp"
+        android:background="#ffffff"
+        android:layout_marginBottom="40dp"/>
+
+    <!-- 保存按钮 -->
+    <Button
+        android:id="@+id/btn_save"
+        android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:text="💾 保存记录"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:background="#2196F3"
+        android:textColor="#FFFFFF"/>
+
+    <!-- 保存结果提示 -->
+    <TextView
+        android:id="@+id/tv_result"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="24sp"
+        android:textColor="#2ecc71"
+        android:layout_marginTop="20dp"/>
+
+</LinearLayout>

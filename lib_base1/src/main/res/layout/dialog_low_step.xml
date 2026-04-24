@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#f8f9fa"
+    android:padding="40dp">
+
+    <!-- 标题 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🚶 步数不足提醒"
+        android:textSize="44sp"
+        android:textStyle="bold"
+        android:textColor="#2c3e50"
+        android:gravity="center"/>
+
+    <!-- 提示内容 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="今日步数还未达标\n为了健康请多走动哦～"
+        android:textSize="26sp"
+        android:textColor="#333333"
+        android:layout_marginTop="30dp"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.3"/>
+
+    <!-- 我知道了 按钮 -->
+    <Button
+        android:id="@+id/btn_ok"
+        android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:text="我知道了"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#ffffff"
+        android:background="#FF9800"
+        android:layout_marginTop="40dp"/>
+
+</LinearLayout>

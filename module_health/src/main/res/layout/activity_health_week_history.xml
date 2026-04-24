@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#f8f9fa"
+    android:padding="20dp">
+
+    <!-- 返回按钮 -->
+    <Button
+        android:id="@+id/btn_back"
+        android:layout_width="wrap_content"
+        android:layout_height="60dp"
+        android:text="← 返回"
+        android:textSize="22sp"
+        android:textColor="#333333"
+        android:background="#f1f5f9"/>
+
+    <!-- 标题 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="📜 每周健康数据"
+        android:textSize="40sp"
+        android:textStyle="bold"
+        android:textColor="#2c3e50"
+        android:layout_marginTop="20dp"
+        android:layout_gravity="center_horizontal"/>
+
+    <!-- 选择周按钮 -->
+    <Button
+        android:id="@+id/btn_choose_week"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:text="选择需要查看的周数据"
+        android:textSize="26sp"
+        android:textColor="#ffffff"
+        android:background="#3498db"
+        android:layout_marginTop="16dp"/>
+
+    <!-- 当前周标题 -->
+    <TextView
+        android:id="@+id/tv_week_range"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="24sp"
+        android:textColor="#34495e"
+        android:layout_marginTop="12dp"
+        android:layout_gravity="center_horizontal"/>
+
+    <!-- 数据展示区域 -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tv_data"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="24dp"
+                android:textSize="26sp"
+                android:textColor="#333333"
+                android:background="#ffffff"
+                android:minHeight="400dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

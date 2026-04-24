@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#f8f9fa">
+
+    <!-- 顶部标题栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:background="#ffffff"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="20dp">
+
+        <Button
+            android:id="@+id/btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:background="#f1f5f9"
+            android:text="← 返回"
+            android:textSize="22sp"
+            android:textColor="#333333"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="30dp"
+            android:text="意见反馈"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#2c3e50"/>
+    </LinearLayout>
+
+    <!-- 反馈表单卡片 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#ffffff"
+        android:layout_margin="16dp"
+        android:padding="24dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="反馈内容"
+            android:textSize="24sp"
+            android:textColor="#333333"/>
+
+        <EditText
+            android:id="@+id/et_content"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:hint="请详细描述你的问题或建议..."
+            android:gravity="top|start"
+            android:inputType="textMultiLine"
+            android:textSize="24sp"
+            android:layout_marginTop="12dp"
+            android:padding="16dp"
+            android:background="#f9f9f9"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="您的联系邮箱"
+            android:textSize="24sp"
+            android:layout_marginTop="24dp"
+            android:textColor="#333333"/>
+
+        <EditText
+            android:id="@+id/et_email"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:hint="请输入你的邮箱，方便回复"
+            android:inputType="textEmailAddress"
+            android:textSize="24sp"
+            android:layout_marginTop="12dp"
+            android:paddingHorizontal="16dp"
+            android:background="#f9f9f9"/>
+
+    </LinearLayout>
+
+    <!-- 提交按钮 -->
+    <Button
+        android:id="@+id/btn_submit"
+        android:layout_width="match_parent"
+        android:layout_height="75dp"
+        android:text="提交反馈"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:layout_margin="20dp"
+        android:background="#2196F3"
+        android:textColor="#ffffff"/>
+
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- 注册模块里的所有 Activity，写全类名 -->
+        <activity android:name="com.itcast.module_user.ForgetPwdActivity" />
+        <activity android:name="com.itcast.module_user.LoginActivity" />
+        <activity android:name="com.itcast.module_user.LogoutActivity" />
+        <activity android:name="com.itcast.module_user.RegisterActivity" />
+        <activity android:name="com.itcast.module_user.UserActivity" />
+    </application>
+</manifest>
