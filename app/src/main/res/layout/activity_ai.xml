@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <!-- 返回按钮 -->
+    <Button
+        android:id="@+id/btn_back"
+        android:layout_width="wrap_content"
+        android:layout_height="60dp"
+        android:layout_alignParentTop="true"
+        android:background="#f1f5f9"
+        android:text="← 返回"
+        android:textSize="22sp"
+        android:textColor="#333333"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"/>
+
+    <!-- 聊天列表 -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/chat_recycler"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/input_layout"
+        android:layout_below="@id/btn_back"
+        android:paddingHorizontal="15dp"
+        android:paddingVertical="10dp"/>
+
+    <!-- 输入框区域 -->
+    <LinearLayout
+        android:id="@+id/input_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="#fff"
+        android:padding="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- 语音输入按钮 -->
+        <ImageButton
+            android:id="@+id/btn_voice"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:background="#f1f1f1"
+            android:src="@android:drawable/ic_btn_speak_now"
+            android:tint="#4285F4"/>
+
+        <EditText
+            android:id="@+id/input_msg"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:background="#F1F1F1"
+            android:hint="请输入健康问题或按住麦克风说话..."
+            android:paddingHorizontal="15dp"
+            android:textSize="20sp"
+            android:layout_marginLeft="8dp"/>
+
+        <Button
+            android:id="@+id/btn_send"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:background="#4285F4"
+            android:text="发送"
+            android:textColor="#fff"
+            android:textSize="20sp"
+            android:layout_marginLeft="8dp"/>
+
+    </LinearLayout>
+
+</RelativeLayout>

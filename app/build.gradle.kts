@@ -46,4 +46,6 @@ dependencies {
     implementation(project(":lib_base1"))
     implementation(project(":lib_data"))
     implementation(project(":lib_remind"))
+    implementation ("androidx.recyclerview:recyclerview:1.3.2")
+    implementation ("com.squareup.okhttp3:okhttp:4.10.0")
 }
