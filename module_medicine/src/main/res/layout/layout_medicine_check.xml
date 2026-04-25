@@ -33,9 +33,10 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="16dp"
+            android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_marginTop="10dp"
+            android:minHeight="12dp">
             <View
                 android:id="@+id/today_gray"
                 android:layout_width="0dp"
@@ -56,9 +57,10 @@
     <Button
         android:id="@+id/btn_look_history"
         android:layout_width="wrap_content"
-        android:layout_height="55dp"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
         android:text="查看历史打卡记录"
-        android:textSize="20sp"
+        android:textSize="18sp"
         android:layout_marginTop="12dp"/>
 
 </LinearLayout>

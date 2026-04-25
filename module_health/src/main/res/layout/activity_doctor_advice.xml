@@ -20,9 +20,10 @@
             <Button
                 android:id="@+id/btn_back"
                 android:layout_width="wrap_content"
-                android:layout_height="60dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:text="← 返回"
-                android:textSize="22sp"
+                android:textSize="20sp"
                 android:textColor="#333333"
                 android:background="@drawable/btn_back_style"/>
 
@@ -30,7 +31,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="👨‍⚕️ 医师健康建议"
-                android:textSize="32sp"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="16sp"
+                android:autoSizeMaxTextSize="36sp"
+                android:autoSizeStepGranularity="2sp"
                 android:layout_marginStart="20dp"
                 android:textStyle="bold"
                 android:textColor="#2c3e50"/>
@@ -49,11 +53,13 @@
             android:id="@+id/tv_advice"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="24sp"
+            android:textSize="18sp"
             android:lineSpacingExtra="8dp"
             android:textColor="#333333"
             android:padding="24dp"
-            android:background="@drawable/advice_bg_light_blue"/>
+            android:background="@drawable/advice_bg_light_blue"
+            android:maxLines="12"
+            android:ellipsize="end"/>
 
     </LinearLayout>
 

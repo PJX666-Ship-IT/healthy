@@ -218,10 +218,40 @@ class MedicineActivity : Activity() {
                 text = "药品：${medicine.name}"
                 textSize = 19f
                 setTypeface(null, Typeface.BOLD)
+                maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
             }
-            val tvPill = TextView(this).apply { text = "用量：${medicine.pillNum} 粒"; textSize = 16f }
-            val tvTime = TextView(this).apply { text = "时间：${medicine.timeList.joinToString("、")}"; textSize = 16f }
-            val tvDesc = TextView(this).apply { text = "备注：${medicine.desc}"; textSize = 15f }
+            val tvPill = TextView(this).apply {
+                text = "用量：${medicine.pillNum} 粒"
+                textSize = 16f
+                maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
+            }
+            val tvTime = TextView(this).apply {
+                text = "时间：${medicine.timeList.joinToString("、")}"
+                textSize = 16f
+                maxLines = 2
+                ellipsize = android.text.TextUtils.TruncateAt.END
+            }
+            val tvDesc = TextView(this).apply {
+                text = "备注：${medicine.desc}"
+                textSize = 15f
+                maxLines = 2
+                ellipsize = android.text.TextUtils.TruncateAt.END
+            }
+
+            // 尝试启用自动缩放（若平台支持），提高对大字体设置的适配
+            try {
+                val enableAutosize = resources.getBoolean(com.itcast.module.medicine.R.bool.enable_text_autosize)
+                if (enableAutosize) {
+                    tvName.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_UNIFORM)
+                    tvPill.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_UNIFORM)
+                    tvTime.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_UNIFORM)
+                    tvDesc.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_UNIFORM)
+                }
+            } catch (ignored: Throwable) {
+                // 部分旧系统可能不支持自动缩放，忽略
+            }
 
             textLayout.addView(tvName)
             textLayout.addView(tvPill)

@@ -18,9 +18,10 @@
         <Button
             android:id="@+id/btn_back"
             android:layout_width="wrap_content"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:text="← 返回"
-            android:textSize="22sp"
+            android:textSize="20sp"
             android:textColor="#333333"
             android:background="#f1f5f9"/>
 
@@ -58,7 +59,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="📊 本周健康数据"
-                android:textSize="40sp"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="16sp"
+                android:autoSizeMaxTextSize="36sp"
+                android:autoSizeStepGranularity="2sp"
                 android:textStyle="bold"
                 android:textColor="#2c3e50"
                 android:layout_marginBottom="30dp"/>
@@ -67,11 +71,13 @@
                 android:id="@+id/tv_data"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="26sp"
+                android:textSize="20sp"
                 android:textColor="#333333"
                 android:padding="24dp"
                 android:background="#ffffff"
-                android:minHeight="320dp"/>
+                android:minHeight="200dp"
+                android:maxLines="10"
+                android:ellipsize="end"/>
 
         </LinearLayout>
     </ScrollView>

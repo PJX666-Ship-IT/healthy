@@ -12,13 +12,17 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="用户服务协议 &amp; 隐私政策"
-        android:textSize="34sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="16sp"
+        android:autoSizeMaxTextSize="34sp"
+        android:autoSizeStepGranularity="2sp"
         android:textStyle="bold"
         android:textColor="#2c3e50"/>
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="340dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:layout_marginTop="24dp"
         android:background="#ffffff"
         android:padding="18dp">
@@ -61,9 +65,11 @@
     <Button
         android:id="@+id/btn_confirm"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:paddingVertical="10dp"
         android:text="我知道了（3）"
-        android:textSize="26sp"
+        android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="#ffffff"
         android:background="#999999"

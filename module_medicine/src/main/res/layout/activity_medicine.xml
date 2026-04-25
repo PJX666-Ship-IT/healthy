@@ -8,9 +8,11 @@
     <Button
         android:id="@+id/btn_back"
         android:layout_width="wrap_content"
-        android:layout_height="60dp"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:padding="8dp"
         android:text="← 返回"
-        android:textSize="22sp"
+        android:textSize="18sp"
         android:textColor="#333333"
         android:background="#f1f5f9"/>
     <!-- 顶部栏：返回 + 添加 -->
@@ -84,10 +86,12 @@
         <Button
             android:id="@+id/btn_add_medicine"
             android:layout_width="wrap_content"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:layout_alignParentEnd="true"
+            android:paddingHorizontal="12dp"
             android:text="+ 添加药物"
-            android:textSize="22sp"
+            android:textSize="18sp"
             android:textColor="#ffffff"
             android:background="#3498db"/>
 
@@ -101,7 +105,10 @@
         android:layout_weight="1"
         android:gravity="center"
         android:text="你还没有添加药物提醒\n请点击右上角添加药物提醒"
-        android:textSize="24sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="12sp"
+        android:autoSizeMaxTextSize="24sp"
+        android:autoSizeStepGranularity="2sp"
         android:textColor="#666666"
         android:visibility="gone"/>
 

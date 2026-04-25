@@ -12,7 +12,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="健康APP登录"
-        android:textSize="42sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="18sp"
+        android:autoSizeMaxTextSize="42sp"
+        android:autoSizeStepGranularity="2sp"
         android:textStyle="bold"
         android:textColor="#2c3e50"
         android:layout_marginBottom="40dp"/>
@@ -20,9 +23,10 @@
     <EditText
         android:id="@+id/et_user"
         android:layout_width="match_parent"
-        android:layout_height="70dp"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
         android:hint="请输入注册手机号"
-        android:textSize="24sp"
+        android:textSize="20sp"
         android:textColor="#333333"
         android:paddingHorizontal="16dp"
         android:background="#ffffff"/>
@@ -69,9 +73,11 @@
     <Button
         android:id="@+id/btn_login"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:paddingVertical="10dp"
         android:text="登录"
-        android:textSize="28sp"
+        android:textSize="22sp"
         android:textStyle="bold"
         android:textColor="#ffffff"
         android:background="#2ecc71"
@@ -80,9 +86,11 @@
     <Button
         android:id="@+id/btn_reg"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:paddingVertical="10dp"
         android:text="注册账号"
-        android:textSize="26sp"
+        android:textSize="20sp"
         android:textColor="#ffffff"
         android:background="#95a5a6"
         android:layout_marginTop="16dp"/>

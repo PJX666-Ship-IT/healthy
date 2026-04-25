@@ -12,25 +12,31 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="🌙 休息提醒"
-        android:textSize="36sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="16sp"
+        android:autoSizeMaxTextSize="32sp"
+        android:autoSizeStepGranularity="2sp"
         android:textStyle="bold"
         android:textColor="#2c3e50"/>
 
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="夜深了，请早点休息，保证充足睡眠，有益身体健康"
-        android:textSize="24sp"
+        android:textSize="16sp"
         android:textColor="#333333"
         android:gravity="center"
-        android:layout_marginTop="25dp"/>
+        android:layout_marginTop="25dp"
+        android:maxLines="4"
+        android:ellipsize="end"/>
 
     <Button
         android:id="@+id/btn_confirm"
         android:layout_width="match_parent"
-        android:layout_height="75dp"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
         android:text="知道了"
-        android:textSize="26sp"
+        android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="#ffffff"
         android:background="#2196F3"

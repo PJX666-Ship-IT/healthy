@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 控制是否启用 TextView 自动缩放（用于快速回滚或 A/B 测试） -->
+    <bool name="enable_text_autosize">true</bool>
+</resources>

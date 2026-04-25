@@ -17,9 +17,11 @@
         <Button
             android:id="@+id/btn_back"
             android:layout_width="wrap_content"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:padding="8dp"
             android:text="← 返回"
-            android:textSize="22sp"
+            android:textSize="18sp"
             android:textColor="#333333"
             android:background="#f1f5f9"/>
 
@@ -32,7 +34,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="血压血糖历史"
-            android:textSize="28sp"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="16sp"
+            android:autoSizeMaxTextSize="28sp"
+            android:autoSizeStepGranularity="2sp"
             android:textStyle="bold"
             android:textColor="#2c3e50"/>
     </LinearLayout>
@@ -48,9 +53,11 @@
         <Button
             android:id="@+id/prev"
             android:layout_width="wrap_content"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingHorizontal="12dp"
             android:text="前一天"
-            android:textSize="22sp"
+            android:textSize="18sp"
             android:textColor="#ffffff"
             android:background="#3498db"/>
 
@@ -70,9 +77,11 @@
         <Button
             android:id="@+id/next"
             android:layout_width="wrap_content"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingHorizontal="12dp"
             android:text="后一天"
-            android:textSize="22sp"
+            android:textSize="18sp"
             android:textColor="#ffffff"
             android:background="#3498db"/>
     </LinearLayout>

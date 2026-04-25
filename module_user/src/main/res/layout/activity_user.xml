@@ -10,9 +10,11 @@
     <Button
         android:id="@+id/btn_back"
         android:layout_width="wrap_content"
-        android:layout_height="60dp"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:padding="8dp"
         android:text="← 返回"
-        android:textSize="22sp"
+        android:textSize="18sp"
         android:textColor="#333333"
         android:background="#f1f5f9"
         android:layout_marginLeft="16dp"
@@ -31,7 +33,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="👤 个人中心"
-            android:textSize="44sp"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="18sp"
+            android:autoSizeMaxTextSize="44sp"
+            android:autoSizeStepGranularity="2sp"
             android:textStyle="bold"
             android:textColor="#2c3e50"/>
 
@@ -46,9 +51,11 @@
         <Button
             android:id="@+id/btn_logout"
             android:layout_width="match_parent"
-            android:layout_height="90dp"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:paddingVertical="10dp"
             android:text="退出登录"
-            android:textSize="28sp"
+            android:textSize="22sp"
             android:textStyle="bold"
             android:textColor="#ffffff"
             android:background="#f44336"/>
@@ -56,9 +63,11 @@
         <Button
             android:id="@+id/btn_delete_account"
             android:layout_width="match_parent"
-            android:layout_height="90dp"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:paddingVertical="10dp"
             android:text="注销账号"
-            android:textSize="28sp"
+            android:textSize="22sp"
             android:textStyle="bold"
             android:textColor="#ffffff"
             android:background="#e53935"

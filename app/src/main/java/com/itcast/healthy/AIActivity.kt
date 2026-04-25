@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
@@ -42,6 +43,16 @@ class AIActivity : Activity() {
         inputMsg = findViewById(R.id.input_msg)
         btnSend = findViewById(R.id.btn_send)
         btnVoice = findViewById(R.id.btn_voice)
+
+        // 检查设备是否支持语音识别（部分机型/ROM 可能没有该服务）
+        val recognizerAvailable = SpeechRecognizer.isRecognitionAvailable(this)
+        if (!recognizerAvailable) {
+            btnVoice.isEnabled = false
+            btnVoice.alpha = 0.5f
+            btnVoice.setOnClickListener {
+                Toast.makeText(this, "当前设备不支持语音输入", Toast.LENGTH_SHORT).show()
+            }
+        }
 
         adapter = ChatAdapter(messageList)
         recyclerView.adapter = adapter
@@ -107,6 +118,11 @@ class AIActivity : Activity() {
 
     // 语音识别
     private fun startVoiceInput() {
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+            Toast.makeText(this, "当前设备不支持语音输入", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, "zh-CN")
@@ -115,15 +131,22 @@ class AIActivity : Activity() {
         try {
             startActivityForResult(intent, REQUEST_VOICE_CODE)
         } catch (e: Exception) {
-            Toast.makeText(this,"当前设备不支持语音输入",Toast.LENGTH_SHORT).show()
+            // 捕获所有异常以避免在部分定制系统上崩溃
+            Toast.makeText(this, "当前设备不支持语音输入", Toast.LENGTH_SHORT).show()
         }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == REQUEST_VOICE_CODE && resultCode == RESULT_OK && data != null) {
-            val results = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-            inputMsg.setText(results?.get(0))
+            try {
+                val results = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+                val text = results?.getOrNull(0)
+                if (!text.isNullOrEmpty()) inputMsg.setText(text)
+            } catch (e: Exception) {
+                // 解析结果异常，忽略并提示
+                Toast.makeText(this, "语音识别结果解析失败", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 

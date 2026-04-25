@@ -19,9 +19,11 @@
             <Button
                 android:id="@+id/btn_back"
                 android:layout_width="wrap_content"
-                android:layout_height="60dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:padding="8dp"
                 android:text="← 返回"
-                android:textSize="22sp"
+                android:textSize="18sp"
                 android:textColor="#333333"
                 android:background="@drawable/btn_back_style"/>
 
@@ -33,7 +35,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="📞 紧急联系人"
-            android:textSize="40sp"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="16sp"
+            android:autoSizeMaxTextSize="36sp"
+            android:autoSizeStepGranularity="2sp"
             android:textStyle="bold"
             android:textColor="#2c3e50"
             android:gravity="center"
@@ -54,12 +59,13 @@
         <EditText
             android:id="@+id/et_phone"
             android:layout_width="match_parent"
-            android:layout_height="70dp"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
             android:hint="请输入子女手机号"
             android:inputType="phone"
             android:autofillHints="phone"
             android:contentDescription="请输入子女手机号"
-            android:textSize="24sp"
+            android:textSize="20sp"
             android:textColor="#333333"
             android:paddingHorizontal="20dp"
             android:background="@drawable/input_style"/>
@@ -68,9 +74,11 @@
         <Button
             android:id="@+id/btn_add"
             android:layout_width="match_parent"
-            android:layout_height="80dp"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:paddingVertical="10dp"
             android:text="添加联系人"
-            android:textSize="26sp"
+            android:textSize="20sp"
             android:textColor="#ffffff"
             android:background="@drawable/btn_blue_style"
             android:layout_marginTop="16dp"/>
@@ -82,7 +90,9 @@
             android:text="已添加联系人（点击拨打）"
             android:textSize="24sp"
             android:textColor="#34495e"
-            android:layout_marginTop="30dp"/>
+            android:layout_marginTop="30dp"
+            android:maxLines="2"
+            android:ellipsize="end"/>
 
         <!-- 号码列表容器 -->
         <LinearLayout
@@ -96,9 +106,11 @@
         <Button
             android:id="@+id/btn_call_all"
             android:layout_width="match_parent"
-            android:layout_height="130dp"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:paddingVertical="10dp"
             android:text="🔥 一键依次呼叫所有联系人"
-            android:textSize="28sp"
+            android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="#ffffff"
             android:background="@drawable/btn_red_style"
@@ -106,12 +118,14 @@
 
         <!-- 辅助说明 -->
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="全部无人接听将自动拨打 120"
             android:textSize="19sp"
             android:textColor="#666666"
-            android:layout_marginTop="10dp"/>
+            android:layout_marginTop="10dp"
+            android:maxLines="2"
+            android:ellipsize="end"/>
 
     </LinearLayout>
 </ScrollView>

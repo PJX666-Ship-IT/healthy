@@ -13,7 +13,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="🚶 步数不足提醒"
-        android:textSize="44sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="18sp"
+        android:autoSizeMaxTextSize="36sp"
+        android:autoSizeStepGranularity="2sp"
         android:textStyle="bold"
         android:textColor="#2c3e50"
         android:gravity="center"/>
@@ -23,19 +26,23 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="今日步数还未达标\n为了健康请多走动哦～"
-        android:textSize="26sp"
+        android:textSize="18sp"
         android:textColor="#333333"
         android:layout_marginTop="30dp"
         android:gravity="center"
-        android:lineSpacingMultiplier="1.3"/>
+        android:lineSpacingMultiplier="1.3"
+        android:maxLines="4"
+        android:ellipsize="end"/>
 
     <!-- 我知道了 按钮 -->
     <Button
         android:id="@+id/btn_ok"
         android:layout_width="match_parent"
-        android:layout_height="90dp"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:paddingVertical="10dp"
         android:text="我知道了"
-        android:textSize="28sp"
+        android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="#ffffff"
         android:background="#FF9800"

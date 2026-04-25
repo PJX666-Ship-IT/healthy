@@ -18,9 +18,11 @@
         <Button
             android:id="@+id/btn_back"
             android:layout_width="wrap_content"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:padding="8dp"
             android:text="← 返回"
-            android:textSize="22sp"
+            android:textSize="18sp"
             android:textColor="#333333"
             android:background="#f1f5f9"/>
 
@@ -32,9 +34,11 @@
         <Button
             android:id="@+id/btn_history"
             android:layout_width="wrap_content"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingHorizontal="12dp"
             android:text="历史记录"
-            android:textSize="22sp"
+            android:textSize="18sp"
             android:textColor="#ffffff"
             android:background="#3498db"/>
 
@@ -43,8 +47,11 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="🩸 血压血糖记录"
-        android:textSize="42sp"
+        android:text="😸 血压血糖记录"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="18sp"
+        android:autoSizeMaxTextSize="42sp"
+        android:autoSizeStepGranularity="2sp"
         android:textStyle="bold"
         android:textColor="#2c3e50"
         android:layout_marginTop="30dp"
@@ -61,10 +68,11 @@
     <EditText
         android:id="@+id/et_high_pressure"
         android:layout_width="match_parent"
-        android:layout_height="70dp"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
         android:hint="例如：120"
         android:inputType="number"
-        android:textSize="24sp"
+        android:textSize="20sp"
         android:textColor="#333333"
         android:paddingHorizontal="16dp"
         android:background="#ffffff"
@@ -80,10 +88,11 @@
     <EditText
         android:id="@+id/et_low_pressure"
         android:layout_width="match_parent"
-        android:layout_height="70dp"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
         android:hint="例如：80"
         android:inputType="number"
-        android:textSize="24sp"
+        android:textSize="20sp"
         android:textColor="#333333"
         android:paddingHorizontal="16dp"
         android:background="#ffffff"
@@ -100,10 +109,11 @@
     <EditText
         android:id="@+id/et_blood_sugar"
         android:layout_width="match_parent"
-        android:layout_height="70dp"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
         android:hint="例如：5.6"
         android:inputType="numberDecimal"
-        android:textSize="24sp"
+        android:textSize="20sp"
         android:textColor="#333333"
         android:paddingHorizontal="16dp"
         android:background="#ffffff"
@@ -113,9 +123,11 @@
     <Button
         android:id="@+id/btn_save"
         android:layout_width="match_parent"
-        android:layout_height="90dp"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:paddingVertical="10dp"
         android:text="💾 保存记录"
-        android:textSize="28sp"
+        android:textSize="22sp"
         android:textStyle="bold"
         android:background="#2196F3"
         android:textColor="#FFFFFF"/>
