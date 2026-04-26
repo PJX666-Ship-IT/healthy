@@ -103,4 +103,15 @@
             android:lineSpacingMultiplier="1.4"/>
     </ScrollView>
 
+    <!-- 清除当天记录按钮（用于用户纠错） -->
+    <Button
+        android:id="@+id/btn_clear_today"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="清除当天记录"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp"
+        android:background="#e74c3c"
+        android:textColor="#ffffff"/>
+
 </LinearLayout>

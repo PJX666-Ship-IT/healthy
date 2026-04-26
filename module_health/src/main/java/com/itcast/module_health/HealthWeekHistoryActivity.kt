@@ -11,6 +11,10 @@ import com.itcast.lib_base1.AppPrefs
 import com.itcast.module.health.R
 import java.text.SimpleDateFormat
 import java.util.*
+import android.content.BroadcastReceiver
+import android.content.IntentFilter
+import android.content.Intent
+import android.content.Context
 
 class HealthWeekHistoryActivity : Activity() {
 
@@ -20,6 +24,12 @@ class HealthWeekHistoryActivity : Activity() {
     private lateinit var spHealth: SharedPreferences // ✅ 用药数据
     private val calendar = Calendar.getInstance()
     private val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+    private val healthSavedReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            // 保存了某天的数据，重新加载本周数据
+            loadCurrentWeekData()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +43,26 @@ class HealthWeekHistoryActivity : Activity() {
         findViewById<Button>(R.id.btn_back).setOnClickListener { finish() }
         findViewById<Button>(R.id.btn_choose_week).setOnClickListener { showWeekPicker() }
 
+        loadCurrentWeekData()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        registerReceiver(healthSavedReceiver, IntentFilter("com.itcast.healthy.ACTION_HEALTH_SAVED"))
+    }
+
+    override fun onStop() {
+        super.onStop()
+        try {
+            unregisterReceiver(healthSavedReceiver)
+        } catch (e: Exception) {
+            // ignore
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // 可能从记录页返回，需要刷新本周显示
         loadCurrentWeekData()
     }
 

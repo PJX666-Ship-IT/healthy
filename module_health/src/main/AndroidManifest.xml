@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <application>
         <!-- 注册模块里的所有 Activity，写全类名 -->
         <activity android:name="com.itcast.module_health.CallActivity" />
@@ -8,5 +9,15 @@
         <activity android:name="com.itcast.module_health.HealthWeekHistoryActivity" />
         <activity android:name="com.itcast.module_health.HistoryActivity" />
         <activity android:name="com.itcast.module_health.RecordActivity" />
+        
+        <!-- Snapshot receiver: 处理快照与最终化 -->
+        <receiver android:name="com.itcast.module_health.HealthSnapshotReceiver" />
+
+        <!-- Boot receiver: 在设备重启后重新安排闹钟 -->
+        <receiver android:name="com.itcast.module_health.BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

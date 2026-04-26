@@ -48,6 +48,17 @@ class MedicineReceiver : BroadcastReceiver() {
         val sp = ctx.getSharedPreferences(AppPrefs.MEDICINE_CHECK, Context.MODE_PRIVATE)
         sp.edit().putBoolean("pending_$alarmId", true).apply()
 
+        // 记录闹钟触发，便于在设备上无法收到通知时排查
+        try {
+            val prev = sp.getString("fire_log", "") ?: ""
+            val entry = "${System.currentTimeMillis()}|fire|$alarmId|hour:$hour|min:$minute|note:$note"
+            sp.edit().putString("fire_log", prev + entry + "\n").apply()
+            sp.edit().putLong("last_fire_$alarmId", System.currentTimeMillis()).apply()
+            Log.i("MedicineDebug", "Alarm fired: id=$alarmId hour=$hour minute=$minute note=$note")
+        } catch (e: Exception) {
+            Log.e("MedicineReceiver", "记录闹钟触发日志失败", e)
+        }
+
         val alertIntent = Intent(ctx, MedicineAlertActivity::class.java).apply {
             putExtra("msg", "用药提醒\n服用：$count 粒\n备注：$note")
             putExtra("alarm_id", alarmId)
@@ -56,12 +67,40 @@ class MedicineReceiver : BroadcastReceiver() {
 
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
         val fullScreenPi = PendingIntent.getActivity(ctx, alarmId, alertIntent, flags)
-        NotificationUtil(ctx).sendFullScreenNotification(
-            title = "💊 用药提醒",
-            text = "请按时服药：$count 粒",
-            fullScreenPendingIntent = fullScreenPi,
-            notificationId = alarmId
-        )
+        try {
+            NotificationUtil(ctx).sendFullScreenNotification(
+                title = "💊 用药提醒",
+                text = "请按时服药：$count 粒",
+                fullScreenPendingIntent = fullScreenPi,
+                notificationId = alarmId
+            )
+            Log.i("MedicineDebug", "Notification sent for alarm:$alarmId")
+            // 成功发送通知的记录
+            try {
+                val sentSp = ctx.getSharedPreferences(AppPrefs.MEDICINE_CHECK, Context.MODE_PRIVATE)
+                sentSp.edit().putString("last_notify_$alarmId", System.currentTimeMillis().toString()).apply()
+            } catch (e: Exception) {
+                Log.e("MedicineReceiver", "记录通知发送时间失败", e)
+            }
+        } catch (e: Exception) {
+            Log.e("MedicineDebug", "Notification failed for alarm:$alarmId err=${e.message}")
+            Log.e("MedicineReceiver", "sendFullScreenNotification 失败", e)
+            try {
+                val errSp = ctx.getSharedPreferences(AppPrefs.MEDICINE_CHECK, Context.MODE_PRIVATE)
+                val prev = errSp.getString("notify_error_log", "") ?: ""
+                val entry = "${System.currentTimeMillis()}|notify_error|$alarmId|${e.message}\n"
+                errSp.edit().putString("notify_error_log", prev + entry).apply()
+            } catch (ee: Exception) {
+                Log.e("MedicineReceiver", "写入通知错误日志失败", ee)
+            }
+        }
+
+        // 兼容性增强：部分 ROM 会屏蔽 full-screen intent，主动尝试直接启动弹窗 Activity 作为降级
+        try {
+            ctx.startActivity(alertIntent)
+        } catch (e: Exception) {
+            Log.w("MedicineReceiver", "startActivity fallback failed", e)
+        }
 
         try {
             val alarmMgr = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -89,6 +128,7 @@ class MedicineReceiver : BroadcastReceiver() {
             } else {
                 alarmMgr.set(AlarmManager.RTC_WAKEUP, nextCal.timeInMillis, pi)
             }
+            Log.i("MedicineDebug", "Rescheduled next alarm: id=$alarmId at ${nextCal.time}")
         } catch (e: Exception) {
             Log.e("MedicineReceiver", "重新安排次日闹钟失败", e)
         }

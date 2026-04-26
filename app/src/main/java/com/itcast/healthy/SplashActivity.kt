@@ -1,5 +1,6 @@
 package com.itcast.healthy
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.content.SharedPreferences
@@ -17,6 +18,7 @@ class SplashActivity : Activity() {
     private val handler = Handler(Looper.getMainLooper())
     private var countdown = 8 // 首次6秒
 
+    @SuppressLint("SuspiciousIndentation")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)

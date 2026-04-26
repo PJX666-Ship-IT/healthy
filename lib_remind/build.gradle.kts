@@ -32,4 +32,6 @@ android {
 dependencies {
     // 只允许依赖这两个！！！
     implementation(project(":lib_base1"))
+    // 单元测试依赖
+    testImplementation("junit:junit:4.13.2")
 }

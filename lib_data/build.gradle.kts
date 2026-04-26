@@ -32,4 +32,6 @@ android {
 dependencies {
     // 只依赖基础库，不重复依赖！
     implementation(project(":lib_base1"))
+    // 单元测试依赖
+    testImplementation("junit:junit:4.13.2")
 }

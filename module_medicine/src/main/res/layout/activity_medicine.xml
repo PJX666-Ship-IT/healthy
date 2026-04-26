@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="#f8f9fa">
+
     <Button
         android:id="@+id/btn_back"
         android:layout_width="wrap_content"
@@ -15,13 +16,12 @@
         android:textSize="18sp"
         android:textColor="#333333"
         android:background="#f1f5f9"/>
-    <!-- 顶部栏：返回 + 添加 -->
+
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="16dp">
 
-        <!-- 今日用药打卡模块 -->
         <LinearLayout
             android:id="@+id/ll_today_check_wrap"
             android:layout_width="match_parent"
@@ -69,8 +69,8 @@
                         android:id="@+id/today_green_view"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:background="#cccccc"/>
+                        android:layout_weight="0"
+                        android:background="#2ecc71"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -97,7 +97,6 @@
 
     </RelativeLayout>
 
-    <!-- 空数据提示 -->
     <TextView
         android:id="@+id/tv_empty_tip"
         android:layout_width="match_parent"
@@ -112,7 +111,6 @@
         android:textColor="#666666"
         android:visibility="gone"/>
 
-    <!-- 药品列表 -->
     <ScrollView
         android:id="@+id/scroll_content"
         android:layout_width="match_parent"
@@ -130,7 +128,6 @@
 
     </ScrollView>
 
-    <!-- 底部：用药超时提醒开关 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -44,14 +44,12 @@ class AIActivity : Activity() {
         btnSend = findViewById(R.id.btn_send)
         btnVoice = findViewById(R.id.btn_voice)
 
-        // 检查设备是否支持语音识别（部分机型/ROM 可能没有该服务）
+        // 检查设备语音识别能力并设置视觉提示（但不阻止点击）；实际可用性在 checkMicPermission 内判断
         val recognizerAvailable = SpeechRecognizer.isRecognitionAvailable(this)
-        if (!recognizerAvailable) {
-            btnVoice.isEnabled = false
-            btnVoice.alpha = 0.5f
-            btnVoice.setOnClickListener {
-                Toast.makeText(this, "当前设备不支持语音输入", Toast.LENGTH_SHORT).show()
-            }
+        btnVoice.alpha = if (recognizerAvailable) 1.0f else 0.6f
+        // 统一入口：在点击时再判断支持/权限
+        btnVoice.setOnClickListener {
+            checkMicPermission()
         }
 
         adapter = ChatAdapter(messageList)
@@ -92,6 +90,12 @@ class AIActivity : Activity() {
 
     // 麦克风权限
     private fun checkMicPermission() {
+        // 先判断设备是否真正支持语音识别
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+            Toast.makeText(this, "当前设备不支持语音输入", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.RECORD_AUDIO)
             != PackageManager.PERMISSION_GRANTED
         ) {
@@ -128,6 +132,12 @@ class AIActivity : Activity() {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, "zh-CN")
             putExtra(RecognizerIntent.EXTRA_PROMPT, "请说出你的身体情况")
         }
+        // 有些设备即便系统支持识别，也可能没有处理该 Intent 的 Activity，先检查再启动
+        if (intent.resolveActivity(packageManager) == null) {
+            Toast.makeText(this, "当前设备不支持语音输入", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         try {
             startActivityForResult(intent, REQUEST_VOICE_CODE)
         } catch (e: Exception) {

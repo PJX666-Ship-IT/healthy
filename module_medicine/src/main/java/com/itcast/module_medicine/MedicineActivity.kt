@@ -3,285 +3,297 @@ package com.itcast.module_medicine
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
-import android.content.SharedPreferences
-import android.graphics.Color
-import android.graphics.Typeface
+import android.content.IntentFilter
 import android.os.Bundle
+import android.text.InputFilter
+import android.text.InputType
+import android.view.Gravity
 import android.view.View
-import android.widget.*
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import android.widget.ToggleButton
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.itcast.lib_base1.AppPrefs
 import com.itcast.lib_base1.Medicine
-import com.itcast.lib_base1.NotificationUtil
 import com.itcast.module.medicine.R
-import java.text.SimpleDateFormat
-import java.util.*
+import java.security.MessageDigest
 
 class MedicineActivity : Activity() {
-
-    private lateinit var tvEmptyTip: TextView
-    private lateinit var llContainer: LinearLayout
-    private lateinit var scrollContent: ScrollView
-    private lateinit var toggleAlert: ToggleButton
-
-    // 打卡控件
-    private lateinit var tvTodayState: TextView
-    private lateinit var todayGray: View
-    private lateinit var todayGreen: View
-
     private val gson = Gson()
-    private val medicineList = mutableListOf<Medicine>()
-    private lateinit var spConfig: SharedPreferences
-    private lateinit var spCheck: SharedPreferences
-
-    private val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+    private var recv: android.content.BroadcastReceiver? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_medicine)
 
-        tvEmptyTip = findViewById(R.id.tv_empty_tip)
-        llContainer = findViewById(R.id.ll_medicine_list)
-        scrollContent = findViewById(R.id.scroll_content)
-        toggleAlert = findViewById(R.id.toggle_alert)
+        // 实时刷新接收器：当用药被确认或健康数据保存时刷新列表
+        recv = object : android.content.BroadcastReceiver() {
+            override fun onReceive(context: android.content.Context?, intent: android.content.Intent?) {
+                renderMedicineList()
+            }
+        }
+        registerReceiver(recv, IntentFilter("com.itcast.healthy.ACTION_MEDICINE_CONFIRMED"))
+        registerReceiver(recv, IntentFilter("com.itcast.healthy.ACTION_HEALTH_SAVED"))
 
-        // 绑定打卡控件
-        tvTodayState = findViewById(R.id.tv_today_state)
-        todayGray = findViewById(R.id.today_gray_view)
-        todayGreen = findViewById(R.id.today_green_view)
-
-    spConfig = getSharedPreferences(AppPrefs.MEDICINE_CONFIG, MODE_PRIVATE)
-    spCheck = getSharedPreferences(AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
-
-        findViewById<Button>(R.id.btn_back).setOnClickListener { finish() }
         findViewById<Button>(R.id.btn_add_medicine).setOnClickListener {
             startActivity(Intent(this, AddMedicineActivity::class.java))
         }
-
-        // 跳转历史打卡
         findViewById<Button>(R.id.btn_medicine_history).setOnClickListener {
             startActivity(Intent(this, MedicineCheckHistoryActivity::class.java))
         }
 
-        val isEnabled = spConfig.getBoolean("alert_enabled", true)
-        toggleAlert.isChecked = isEnabled
-        toggleAlert.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) saveAlertConfig(true)
-            else checkPasswordBeforeClose()
+        findViewById<Button>(R.id.btn_back).setOnClickListener {
+            finish()
         }
 
-        NotificationUtil(this).createNotificationChannel()
-        loadMedicineData()
-        refreshTodayCheckUI()
-    }
+        val toggle = findViewById<ToggleButton>(R.id.toggle_alert)
+        // default enabled
+        val cfg = getSharedPreferences(AppPrefs.MEDICINE_CONFIG, MODE_PRIVATE)
+        if (!cfg.contains("alert_enabled")) cfg.edit().putBoolean("alert_enabled", true).apply()
+        toggle.isChecked = cfg.getBoolean("alert_enabled", true)
 
-    // 刷新今日打卡UI 三色状态
-    private fun refreshTodayCheckUI() {
-        val today = dateFormat.format(Date())
-        val take = spCheck.getInt("medicine_take_$today", 0)
-        val total = spCheck.getInt("medicine_total_$today", 2)
-
-        // 获取并修改布局参数
-        val grayParams = todayGray.layoutParams as LinearLayout.LayoutParams
-        val greenParams = todayGreen.layoutParams as LinearLayout.LayoutParams
-
-        when {
-            take <= 0 -> {
-                // 全灰 未打卡
-                tvTodayState.text = "今日未打卡"
-                tvTodayState.setTextColor(0xff999999.toInt())
-
-                grayParams.weight = 1f
-                greenParams.weight = 1f
-                todayGray.layoutParams = grayParams
-                todayGreen.layoutParams = greenParams
-
-                todayGray.setBackgroundColor(0xffcccccc.toInt())
-                todayGreen.setBackgroundColor(0xffcccccc.toInt())
-            }
-            take < total -> {
-                // 一半绿一半灰
-                tvTodayState.text = "今日打卡已完成一半"
-                tvTodayState.setTextColor(0xFFFF9800.toInt())
-
-                grayParams.weight = 1f
-                greenParams.weight = 1f
-                todayGray.layoutParams = grayParams
-                todayGreen.layoutParams = greenParams
-
-                todayGray.setBackgroundColor(0xffcccccc.toInt())
-                todayGreen.setBackgroundColor(0xff4CAF50.toInt())
-            }
-            else -> {
-                // 全绿 完成
-                tvTodayState.text = "今日打卡已完成"
-                tvTodayState.setTextColor(0xff4CAF50.toInt())
-
-                grayParams.weight = 0f
-                greenParams.weight = 2f
-                todayGray.layoutParams = grayParams
-                todayGreen.layoutParams = greenParams
-
-                todayGray.setBackgroundColor(0xff4CAF50.toInt())
-                todayGreen.setBackgroundColor(0xff4CAF50.toInt())
-            }
-        }
-    }
-
-    // 密码、药品列表逻辑不变
-    private fun checkPasswordBeforeClose(){
-        val pwd = spConfig.getString("alert_password","")
-        if(pwd.isNullOrEmpty()) showSetPasswordDialog()
-        else showInputPasswordDialog(pwd)
-    }
-
-    private fun showInputPasswordDialog(realPwd:String){
-        val edit = EditText(this)
-        AlertDialog.Builder(this)
-            .setTitle("关闭需要验证")
-            .setView(edit)
-            .setPositiveButton("确定"){_,_ ->
-                val input = edit.text.toString().trim()
-                if(input == realPwd){
-                    saveAlertConfig(false)
-                    Toast.makeText(this,"已关闭提醒",Toast.LENGTH_SHORT).show()
-                }else{
-                    toggleAlert.isChecked = true
-                    Toast.makeText(this,"密码错误",Toast.LENGTH_SHORT).show()
+        toggle.setOnCheckedChangeListener { _, isChecked ->
+            if (!isChecked) {
+                // trying to turn off -> require password set/verify
+                val pwd = cfg.getString("toggle_pwd", null)
+                if (pwd.isNullOrEmpty()) {
+                    // first time set password
+                    showSetPasswordDialog { success ->
+                        if (success) {
+                            cfg.edit().putBoolean("alert_enabled", false).apply()
+                            toggle.isChecked = false
+                        } else {
+                            toggle.isChecked = true
+                        }
+                    }
+                } else {
+                    showVerifyPasswordDialog(pwd) { ok ->
+                        if (ok) {
+                            cfg.edit().putBoolean("alert_enabled", false).apply()
+                            toggle.isChecked = false
+                        } else {
+                            toggle.isChecked = true
+                        }
+                    }
                 }
+            } else {
+                // enable without password
+                cfg.edit().putBoolean("alert_enabled", true).apply()
             }
-            .setNegativeButton("取消"){_,_ -> toggleAlert.isChecked = true }
-            .show()
-    }
-
-    private fun showSetPasswordDialog(){
-        val edit = EditText(this)
-        AlertDialog.Builder(this)
-            .setTitle("设置关闭密码")
-            .setView(edit)
-            .setPositiveButton("确定"){_,_ ->
-                val p = edit.text.toString().trim()
-                if(p.length in 4..6){
-                    spConfig.edit().putString("alert_password",p).apply()
-                    saveAlertConfig(false)
-                }else{
-                    toggleAlert.isChecked = true
-                }
-            }
-            .setNegativeButton("取消"){_,_ -> toggleAlert.isChecked = true }
-            .show()
-    }
-
-    private fun saveAlertConfig(enabled:Boolean){
-        spConfig.edit().putBoolean("alert_enabled",enabled).apply()
-    }
-
-    private fun loadMedicineData(){
-    val sp = getSharedPreferences(AppPrefs.MEDICINE_SP, MODE_PRIVATE)
-        val json = sp.getString("medicine_list","")
-        if(json.isNullOrEmpty()){
-            tvEmptyTip.visibility = View.VISIBLE
-            scrollContent.visibility = View.GONE
-            return
         }
-        val type = object : TypeToken<MutableList<Medicine>>(){}.type
-        medicineList.clear()
-        medicineList.addAll(gson.fromJson(json,type))
-        if(medicineList.isEmpty()){
-            tvEmptyTip.visibility = View.VISIBLE
-            scrollContent.visibility = View.GONE
-        }else{
-            tvEmptyTip.visibility = View.GONE
-            scrollContent.visibility = View.VISIBLE
-            showMedicineItem()
-        }
-    }
-
-    private fun showMedicineItem(){
-        llContainer.removeAllViews()
-        medicineList.forEachIndexed { index, medicine ->
-            val itemLayout = LinearLayout(this)
-            itemLayout.orientation = LinearLayout.HORIZONTAL
-            itemLayout.setPadding(12,12,12,12)
-            itemLayout.setBackgroundColor(0xfff5f5f5.toInt())
-            itemLayout.layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { bottomMargin = 8 }
-
-            val textLayout = LinearLayout(this)
-            textLayout.orientation = LinearLayout.VERTICAL
-            textLayout.layoutParams = LinearLayout.LayoutParams(0,LinearLayout.LayoutParams.WRAP_CONTENT,1f)
-
-            val tvName = TextView(this).apply {
-                text = "药品：${medicine.name}"
-                textSize = 19f
-                setTypeface(null, Typeface.BOLD)
-                maxLines = 1
-                ellipsize = android.text.TextUtils.TruncateAt.END
-            }
-            val tvPill = TextView(this).apply {
-                text = "用量：${medicine.pillNum} 粒"
-                textSize = 16f
-                maxLines = 1
-                ellipsize = android.text.TextUtils.TruncateAt.END
-            }
-            val tvTime = TextView(this).apply {
-                text = "时间：${medicine.timeList.joinToString("、")}"
-                textSize = 16f
-                maxLines = 2
-                ellipsize = android.text.TextUtils.TruncateAt.END
-            }
-            val tvDesc = TextView(this).apply {
-                text = "备注：${medicine.desc}"
-                textSize = 15f
-                maxLines = 2
-                ellipsize = android.text.TextUtils.TruncateAt.END
-            }
-
-            // 尝试启用自动缩放（若平台支持），提高对大字体设置的适配
-            try {
-                val enableAutosize = resources.getBoolean(com.itcast.module.medicine.R.bool.enable_text_autosize)
-                if (enableAutosize) {
-                    tvName.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_UNIFORM)
-                    tvPill.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_UNIFORM)
-                    tvTime.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_UNIFORM)
-                    tvDesc.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_UNIFORM)
-                }
-            } catch (ignored: Throwable) {
-                // 部分旧系统可能不支持自动缩放，忽略
-            }
-
-            textLayout.addView(tvName)
-            textLayout.addView(tvPill)
-            textLayout.addView(tvTime)
-            textLayout.addView(tvDesc)
-
-            val btnDel = Button(this).apply {
-                text = "删除"
-                setBackgroundColor(0xffff4444.toInt())
-                setTextColor(Color.WHITE)
-                textSize = 16f
-            }
-            btnDel.setOnClickListener {
-                medicineList.removeAt(index)
-                saveToLocal()
-                loadMedicineData()
-            }
-            itemLayout.addView(textLayout)
-            itemLayout.addView(btnDel)
-            llContainer.addView(itemLayout)
-        }
-    }
-
-    private fun saveToLocal(){
-        val sp = getSharedPreferences(AppPrefs.MEDICINE_SP,MODE_PRIVATE)
-        sp.edit().putString("medicine_list",gson.toJson(medicineList)).apply()
     }
 
     override fun onResume() {
         super.onResume()
-        refreshTodayCheckUI()
+        renderMedicineList()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        try {
+            recv?.let { unregisterReceiver(it) }
+        } catch (e: Exception) {
+            // ignore
+        }
+    }
+
+    private fun renderMedicineList() {
+        val sp = getSharedPreferences(AppPrefs.MEDICINE_SP, MODE_PRIVATE)
+        val json = sp.getString("medicine_list", "")
+        val listType = object : TypeToken<MutableList<Medicine>>() {}.type
+        val list: MutableList<Medicine> = if (!json.isNullOrEmpty()) gson.fromJson(json, listType) else mutableListOf()
+
+        val spCheck = getSharedPreferences(AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
+
+        val scroll = findViewById<ScrollView>(R.id.scroll_content)
+        val container = findViewById<LinearLayout>(R.id.ll_medicine_list)
+        container.removeAllViews()
+
+        // 今日打卡统计
+        var totalTimes = 0
+        var completedTimes = 0
+
+        if (list.isEmpty()) {
+            scroll.visibility = View.GONE
+            findViewById<TextView>(R.id.tv_empty_tip).visibility = View.VISIBLE
+
+            // 清空打卡UI
+            val tvToday = findViewById<TextView>(R.id.tv_today_state)
+            val grayView = findViewById<View>(R.id.today_gray_view)
+            val greenView = findViewById<View>(R.id.today_green_view)
+            tvToday.text = "今日无用药计划"
+            grayView.layoutParams = (grayView.layoutParams as LinearLayout.LayoutParams).apply { weight = 1f }
+            greenView.layoutParams = (greenView.layoutParams as LinearLayout.LayoutParams).apply { weight = 0f }
+            return
+        } else {
+            scroll.visibility = View.VISIBLE
+            findViewById<TextView>(R.id.tv_empty_tip).visibility = View.GONE
+        }
+
+        list.forEachIndexed { index, m ->
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                    setMargins(8, 8, 8, 8)
+                }
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(12, 12, 12, 12)
+            }
+
+            val wrap = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            }
+
+            val tvTitle = TextView(this).apply {
+                text = "${m.name}  ·  ${m.pillNum}粒"
+                textSize = 18f
+            }
+
+            // 时间行
+            val tvTime = TextView(this).apply {
+                val sb = StringBuilder()
+                sb.append("时间：")
+                val parts = m.timeList.map { t ->
+                    var status = "未知"
+                    val p = t.split(":")
+                    if (p.size >= 2) {
+                        val h = p[0].toIntOrNull() ?: 0
+                        val mm = p[1].toIntOrNull() ?: 0
+                        var base = h * 60 + mm
+                        var alarmId = base xor (m.name?.hashCode() ?: 0)
+                        if (alarmId == Int.MIN_VALUE) alarmId = 0
+                        if (alarmId < 0) alarmId = -alarmId
+
+                        // 统计次数
+                        totalTimes++
+                        when {
+                            spCheck.getBoolean("confirmed_$alarmId", false) -> {
+                                completedTimes++
+                                status = "已服药"
+                            }
+                            spCheck.getBoolean("delayed_$alarmId", false) -> status = "已延后"
+                            spCheck.getBoolean("pending_$alarmId", false) -> status = "待处理"
+                            else -> status = "未提醒"
+                        }
+                    }
+                    "$t($status)"
+                }
+                sb.append(parts.joinToString("  "))
+                text = sb.toString()
+                textSize = 14f
+                setPadding(0, 6, 0, 0)
+            }
+
+            // 备注行（放在时间下面）
+            val tvDesc = TextView(this).apply {
+                text = "备注：${m.desc}"
+                textSize = 14f
+                setPadding(0, 4, 0, 6)
+            }
+
+            wrap.addView(tvTitle)
+            wrap.addView(tvTime)
+            wrap.addView(tvDesc)
+
+            val del = Button(this).apply {
+                text = "删除"
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                setOnClickListener {
+                    AlertDialog.Builder(this@MedicineActivity)
+                        .setTitle("确认删除")
+                        .setMessage("删除 ${m.name} 吗？")
+                        .setPositiveButton("删除") { _, _ ->
+                            list.removeAt(index)
+                            sp.edit().putString("medicine_list", gson.toJson(list)).apply()
+                            renderMedicineList()
+                        }
+                        .setNegativeButton("取消", null)
+                        .show()
+                }
+            }
+
+            row.addView(wrap)
+            row.addView(del)
+            container.addView(row)
+        }
+
+        // ========== 刷新今日打卡 UI（实时更新）==========
+        val tvToday = findViewById<TextView>(R.id.tv_today_state)
+        val grayView = findViewById<View>(R.id.today_gray_view)
+        val greenView = findViewById<View>(R.id.today_green_view)
+
+        if (totalTimes == 0) {
+            tvToday.text = "今日无用药计划"
+            grayView.layoutParams = (grayView.layoutParams as LinearLayout.LayoutParams).apply { weight = 1f }
+            greenView.layoutParams = (greenView.layoutParams as LinearLayout.LayoutParams).apply { weight = 0f }
+        } else {
+            tvToday.text = "已完成：$completedTimes / 共 $totalTimes 次"
+            greenView.layoutParams = (greenView.layoutParams as LinearLayout.LayoutParams).apply {
+                weight = completedTimes.toFloat()
+            }
+            grayView.layoutParams = (grayView.layoutParams as LinearLayout.LayoutParams).apply {
+                weight = (totalTimes - completedTimes).toFloat()
+            }
+        }
+    }
+
+    private fun showSetPasswordDialog(callback: (Boolean) -> Unit) {
+        val et = EditText(this)
+        et.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+        et.filters = arrayOf(InputFilter.LengthFilter(6))
+
+        AlertDialog.Builder(this)
+            .setTitle("首次关闭请设置6位密码")
+            .setView(et)
+            .setPositiveButton("设置") { _, _ ->
+                val v = et.text.toString().trim()
+                if (v.length == 6) {
+                    val sp = getSharedPreferences(AppPrefs.MEDICINE_CONFIG, MODE_PRIVATE)
+                    sp.edit().putString("toggle_pwd", sha256(v)).putBoolean("alert_enabled", false).apply()
+                    callback(true)
+                } else {
+                    callback(false)
+                }
+            }
+            .setNegativeButton("取消") { _, _ -> callback(false) }
+            .setCancelable(false)
+            .show()
+    }
+
+    private fun showVerifyPasswordDialog(storedHash: String, callback: (Boolean) -> Unit) {
+        val et = EditText(this)
+        et.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+        et.filters = arrayOf(InputFilter.LengthFilter(6))
+
+        AlertDialog.Builder(this)
+            .setTitle("请输入6位密码以关闭提醒")
+            .setView(et)
+            .setPositiveButton("确认") { _, _ ->
+                val v = et.text.toString().trim()
+                if (v.length == 6 && sha256(v) == storedHash) {
+                    callback(true)
+                } else {
+                    AlertDialog.Builder(this)
+                        .setTitle("错误")
+                        .setMessage("密码错误，请重试")
+                        .setPositiveButton("确定", null)
+                        .show()
+                    callback(false)
+                }
+            }
+            .setNegativeButton("取消") { _, _ -> callback(false) }
+            .setCancelable(false)
+            .show()
+    }
+
+    private fun sha256(s: String): String {
+        val md = MessageDigest.getInstance("SHA-256")
+        val bytes = md.digest(s.toByteArray())
+        return bytes.joinToString("") { "%02x".format(it) }
     }
 }

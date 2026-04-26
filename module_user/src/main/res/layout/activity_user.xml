@@ -20,14 +20,14 @@
         android:layout_marginLeft="16dp"
         android:layout_marginTop="16dp"/>
 
-    <!-- 内容区域 -->
+    <!-- 内容区域（避免使用 match_parent 嵌套与负 margin） -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="30dp"
-        android:layout_marginTop="-60dp">
+        android:padding="20dp"
+        android:layout_marginTop="16dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -37,6 +37,7 @@
             android:autoSizeMinTextSize="18sp"
             android:autoSizeMaxTextSize="44sp"
             android:autoSizeStepGranularity="2sp"
+            android:textSize="30sp"
             android:textStyle="bold"
             android:textColor="#2c3e50"/>
 
@@ -44,18 +45,26 @@
             android:id="@+id/tv_username"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="32sp"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="16sp"
+            android:autoSizeMaxTextSize="28sp"
+            android:autoSizeStepGranularity="2sp"
             android:textColor="#333333"
-            android:layout_margin="30dp"/>
+            android:layout_marginTop="18dp"
+            android:maxLines="1"
+            android:ellipsize="end"/>
 
         <Button
             android:id="@+id/btn_logout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="56dp"
+            android:minHeight="48dp"
             android:paddingVertical="10dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
             android:text="退出登录"
-            android:textSize="22sp"
+            android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="#ffffff"
             android:background="#f44336"/>
@@ -64,14 +73,16 @@
             android:id="@+id/btn_delete_account"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="56dp"
+            android:minHeight="48dp"
             android:paddingVertical="10dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
             android:text="注销账号"
-            android:textSize="22sp"
+            android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="#ffffff"
-            android:background="#e53935"
-            android:layout_marginTop="20dp"/>
+            android:background="#e53935"/>
 
     </LinearLayout>
 </LinearLayout>

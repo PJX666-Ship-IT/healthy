@@ -13,15 +13,25 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
+import java.text.SimpleDateFormat
+import java.util.Locale
 import com.itcast.lib_remind.StepCheckReceiver
 import java.util.*
+import com.itcast.lib_base1.AppPrefs
 
 class StepActivity : Activity(), SensorEventListener {
+
+    companion object {
+        private const val PREFS_NAME = "step_prefs"
+        private const val KEY_BASE = "base_step"
+        private const val KEY_DAY = "base_day"
+    }
 
     private lateinit var tvStep: TextView
     private lateinit var tvTip: TextView
     private lateinit var sensorManager: SensorManager
     private var todayStep = 0
+    private var baseStep = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,11 +55,50 @@ class StepActivity : Activity(), SensorEventListener {
         sensorManager.registerListener(this, stepSensor, SensorManager.SENSOR_DELAY_NORMAL)
     }
 
+    override fun onPause() {
+        super.onPause()
+        // 注销监听，节省电量
+        sensorManager.unregisterListener(this)
+    }
+
     override fun onSensorChanged(event: SensorEvent) {
         if (event.sensor.type == Sensor.TYPE_STEP_COUNTER) {
-            todayStep = event.values[0].toInt()
+            val totalSteps = event.values[0].toInt()
+
+            // 读取保存的基线和日期
+            val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            val savedDay = prefs.getString(KEY_DAY, null)
+            val todayStr = SimpleDateFormat("yyyyMMdd", Locale.getDefault()).format(Date())
+
+            if (savedDay == null || savedDay != todayStr) {
+                // 跨天或首次启动：以当前累计值为基线
+                prefs.edit().putString(KEY_DAY, todayStr).putInt(KEY_BASE, totalSteps).apply()
+                baseStep = totalSteps
+                todayStep = 0
+            } else {
+                baseStep = prefs.getInt(KEY_BASE, totalSteps)
+                val delta = totalSteps - baseStep
+                if (delta >= 0) {
+                    todayStep = delta
+                } else {
+                    // 传感器可能重置（如设备重启），重新设置基线
+                    prefs.edit().putInt(KEY_BASE, totalSteps).apply()
+                    baseStep = totalSteps
+                    todayStep = 0
+                }
+            }
+
             tvStep.text = todayStep.toString()
             updateTip()
+
+            // 将当天步数写入到全局健康数据 prefs，供统计页面读取
+            try {
+                val dateKey = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
+                val spHealth = getSharedPreferences(AppPrefs.HEALTH_DATA, Context.MODE_PRIVATE)
+                spHealth.edit().putInt("step_$dateKey", todayStep).apply()
+            } catch (e: Exception) {
+                // 忽略写入失败
+            }
         }
     }
 

@@ -48,6 +48,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="😸 血压血糖记录"
+        android:textSize="20sp"
         android:autoSizeTextType="uniform"
         android:autoSizeMinTextSize="18sp"
         android:autoSizeMaxTextSize="42sp"
@@ -124,10 +125,10 @@
         android:id="@+id/btn_save"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="56dp"
+        android:minHeight="45dp"
         android:paddingVertical="10dp"
         android:text="💾 保存记录"
-        android:textSize="22sp"
+        android:textSize="20sp"
         android:textStyle="bold"
         android:background="#2196F3"
         android:textColor="#FFFFFF"/>
@@ -141,5 +142,34 @@
         android:textSize="24sp"
         android:textColor="#2ecc71"
         android:layout_marginTop="20dp"/>
+
+    <!-- 撤销与清除按钮区域 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="12dp">
+
+        <Button
+            android:id="@+id/btn_undo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="撤销"
+            android:visibility="gone"
+            android:background="#f39c12"
+            android:textColor="#ffffff"/>
+
+        <Button
+            android:id="@+id/btn_clear_today"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="清除当天记录"
+            android:layout_marginLeft="8dp"
+            android:background="#e74c3c"
+            android:textColor="#ffffff"/>
+
+    </LinearLayout>
 
 </LinearLayout>

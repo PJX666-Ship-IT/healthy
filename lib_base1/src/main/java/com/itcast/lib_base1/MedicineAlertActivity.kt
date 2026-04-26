@@ -14,6 +14,10 @@ import com.itcast.lib.base1.R
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import android.media.Ringtone
+import android.media.RingtoneManager
+import android.media.MediaPlayer
+import android.net.Uri
 
 class MedicineAlertActivity : Activity() {
 
@@ -42,18 +46,40 @@ class MedicineAlertActivity : Activity() {
         val alarmId = intent.getIntExtra("alarm_id", -1)
         val count = intent.getStringExtra("count") ?: "1"
 
+        // 播放本地铃声（优先）或回退到默认通知声
+        var r: Ringtone? = null
+        var mediaPlayer: MediaPlayer? = null
+        try {
+            val resId = resources.getIdentifier("reminder_ring_30s", "raw", packageName)
+            if (resId != 0) {
+                mediaPlayer = MediaPlayer.create(applicationContext, resId)
+                mediaPlayer?.isLooping = true
+                mediaPlayer?.start()
+            } else {
+                val notification: Uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+                r = RingtoneManager.getRingtone(applicationContext, notification)
+                r?.play()
+            }
+        } catch (e: Exception) {
+            // ignore sound play failures
+        }
+
         // 已服药
         findViewById<Button>(R.id.btn_ok).setOnClickListener {
             if (alarmId != -1) {
                 spCheck.edit().putBoolean("confirmed_$alarmId", true).apply()
             }
             addTakeCount()
+            try { if (r?.isPlaying == true) r.stop() } catch (e: Exception) {}
+            try { mediaPlayer?.stop(); mediaPlayer?.release() } catch (e: Exception) {}
             finish()
         }
 
-        // 延后提醒（🔥 关键修复：不直接调用 MedicineReceiver，避免循环依赖）
+        // 延后提醒（先暂停铃声，再发送延后广播）
         findViewById<Button>(R.id.btn_delay).setOnClickListener {
-            // 发送广播通知延后
+            try { if (r?.isPlaying == true) r.stop() } catch (e: Exception) {}
+            try { mediaPlayer?.stop(); mediaPlayer?.release() } catch (e: Exception) {}
+
             val intent = Intent("com.itcast.health.ACTION_DELAY_MEDICINE")
             intent.putExtra("alarm_id", alarmId)
             intent.putExtra("count", count)
@@ -75,6 +101,28 @@ class MedicineAlertActivity : Activity() {
             .apply()
 
         syncToHealthData(take, total, today)
+
+        // 清理 pending 标记并广播已确认事件，便于 UI 实时刷新
+        try {
+            val alarmId = intent.getIntExtra("alarm_id", -1)
+            if (alarmId != -1) {
+                spCheck.edit().putBoolean("pending_$alarmId", false).apply()
+            }
+        } catch (e: Exception) {
+            // ignore
+        }
+        try {
+            val b = Intent("com.itcast.healthy.ACTION_MEDICINE_CONFIRMED")
+            b.putExtra("date", today)
+            sendBroadcast(b)
+            // 通知健康模块刷新（兼容已有接收器）
+            val b2 = Intent("com.itcast.healthy.ACTION_HEALTH_SAVED")
+            b2.putExtra("date", today)
+            sendBroadcast(b2)
+        } catch (e: Exception) {
+            // ignore
+        }
+        // NOTE: 不再写入 HEALTH_HISTORY；用药信息仅同步至 HEALTH_DATA 供统计展示
     }
 
     // 同步健康数据

@@ -75,13 +75,16 @@
                 android:textColor="#333333"
                 android:padding="24dp"
                 android:background="#ffffff"
-                android:minHeight="200dp"
-                android:maxLines="10"
-                android:ellipsize="end"/>
+                android:minHeight="200dp"/>
 
         </LinearLayout>
     </ScrollView>
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="更新时间12：00，6：00，23：00"
+        android:textSize="20sp"/>
     <!-- 底部：每周自动发送开关 -->
     <LinearLayout
         android:layout_width="match_parent"
