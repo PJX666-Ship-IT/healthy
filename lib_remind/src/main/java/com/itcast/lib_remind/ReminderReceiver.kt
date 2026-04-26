@@ -3,7 +3,7 @@ package com.itcast.lib_remind
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import com.itcast.lib_base1.NotificationUtil
+import com.itcast.lib.base1.NotificationUtil
 
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {

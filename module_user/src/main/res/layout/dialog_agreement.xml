@@ -30,7 +30,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="22sp"
+            android:textSize="20sp"
             android:textColor="#333333"
             android:lineSpacingMultiplier="1.3"
             android:text="欢迎使用健康管理APP！

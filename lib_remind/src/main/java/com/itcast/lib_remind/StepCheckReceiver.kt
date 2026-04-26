@@ -9,8 +9,8 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Build
-import com.itcast.lib_base1.LowStepAlertActivity
-import com.itcast.lib_base1.NotificationUtil
+import com.itcast.lib.base1.LowStepAlertActivity
+import com.itcast.lib.base1.NotificationUtil
 
 class StepCheckReceiver : BroadcastReceiver(), SensorEventListener {
 

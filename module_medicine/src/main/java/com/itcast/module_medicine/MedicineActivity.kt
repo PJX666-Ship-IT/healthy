@@ -17,8 +17,8 @@ import android.widget.TextView
 import android.widget.ToggleButton
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import com.itcast.lib_base1.AppPrefs
-import com.itcast.lib_base1.Medicine
+import com.itcast.lib.base1.AppPrefs
+import com.itcast.lib.base1.Medicine
 import com.itcast.module.medicine.R
 import java.security.MessageDigest
 

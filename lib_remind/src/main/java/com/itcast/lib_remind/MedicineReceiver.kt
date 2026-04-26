@@ -14,9 +14,9 @@ import android.os.Looper
 import android.telephony.SmsManager
 import android.util.Log
 import android.widget.Toast
-import com.itcast.lib_base1.AppPrefs
-import com.itcast.lib_base1.MedicineAlertActivity
-import com.itcast.lib_base1.NotificationUtil
+import com.itcast.lib.base1.AppPrefs
+import com.itcast.lib.base1.MedicineAlertActivity
+import com.itcast.lib.base1.NotificationUtil
 import java.util.Calendar
 
 class MedicineReceiver : BroadcastReceiver() {

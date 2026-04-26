@@ -17,7 +17,7 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 import com.itcast.lib_remind.StepCheckReceiver
 import java.util.*
-import com.itcast.lib_base1.AppPrefs
+import com.itcast.lib.base1.AppPrefs
 
 class StepActivity : Activity(), SensorEventListener {
 

@@ -5,7 +5,7 @@ import android.content.SharedPreferences
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
-import com.itcast.lib_base1.AppPrefs
+import com.itcast.lib.base1.AppPrefs
 import com.itcast.module.health.R
 import java.text.SimpleDateFormat
 import java.util.*

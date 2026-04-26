@@ -8,7 +8,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
-import com.itcast.lib_base1.AppPrefs
+import com.itcast.lib.base1.AppPrefs
 import com.itcast.module.medicine.R
 import java.text.SimpleDateFormat
 import java.util.*

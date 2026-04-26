@@ -6,9 +6,9 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.PowerManager
-import com.itcast.lib_base1.AppPrefs
-import com.itcast.lib_base1.NightRestActivity
-import com.itcast.lib_base1.NotificationUtil
+import com.itcast.lib.base1.AppPrefs
+import com.itcast.lib.base1.NightRestActivity
+import com.itcast.lib.base1.NotificationUtil
 import java.text.SimpleDateFormat
 import java.util.*
 

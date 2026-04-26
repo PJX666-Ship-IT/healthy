@@ -3,7 +3,7 @@ package com.itcast.lib_remind
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import com.itcast.lib_base1.AppPrefs
+import com.itcast.lib.base1.AppPrefs
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

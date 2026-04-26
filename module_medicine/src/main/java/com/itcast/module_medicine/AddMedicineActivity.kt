@@ -18,8 +18,8 @@ import android.widget.TextView
 import android.widget.Toast
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import com.itcast.lib_base1.AppPrefs
-import com.itcast.lib_base1.Medicine
+import com.itcast.lib.base1.AppPrefs
+import com.itcast.lib.base1.Medicine
 import com.itcast.lib_remind.MedicineReceiver
 import com.itcast.module.medicine.R
 import java.util.Calendar
@@ -126,11 +126,11 @@ class AddMedicineActivity : Activity() {
 
             // 更新当天应有的闹钟总数（medicine_total_yyyy-MM-dd），用于打卡统计
             try {
-                val spCheck = getSharedPreferences(com.itcast.lib_base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
+                val spCheck = getSharedPreferences(com.itcast.lib.base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
                 // 计算当前所有药品每天应触发的次数（简单合计每个药品的时间数）
                 val allJson = sp.getString("medicine_list", "")
-                val listType = object : com.google.gson.reflect.TypeToken<MutableList<com.itcast.lib_base1.Medicine>>() {}.type
-                val allList: MutableList<com.itcast.lib_base1.Medicine> = if (!allJson.isNullOrEmpty()) Gson().fromJson(allJson, listType) else mutableListOf()
+                val listType = object : com.google.gson.reflect.TypeToken<MutableList<com.itcast.lib.base1.Medicine>>() {}.type
+                val allList: MutableList<com.itcast.lib.base1.Medicine> = if (!allJson.isNullOrEmpty()) Gson().fromJson(allJson, listType) else mutableListOf()
                 var total = 0
                 allList.forEach { mm -> total += (mm.timeList?.size ?: 0) }
                 val today = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date())
@@ -176,7 +176,7 @@ class AddMedicineActivity : Activity() {
             e.printStackTrace()
             // 记录 PendingIntent 创建失败
             try {
-                val sp = getSharedPreferences(com.itcast.lib_base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
+                    val sp = getSharedPreferences(com.itcast.lib.base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
                 val prev = sp.getString("schedule_error_log", "") ?: ""
                 val entry = "${System.currentTimeMillis()}|pi_error|req:$requestCode|hour:$hour|min:$minute|err:${e.message}\n"
                 sp.edit().putString("schedule_error_log", prev + entry).apply()
@@ -213,7 +213,7 @@ class AddMedicineActivity : Activity() {
                     }
                     Toast.makeText(this, "系统限制了精确闹钟，请在设置中允许精确闹钟；仍将尝试注册闹钟以保证提醒", Toast.LENGTH_LONG).show()
                     try {
-                        val sp = getSharedPreferences(com.itcast.lib_base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
+                        val sp = getSharedPreferences(com.itcast.lib.base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
                         val prev = sp.getString("schedule_error_log", "") ?: ""
                         val entry = "${System.currentTimeMillis()}|schedule_denied_but_continue|req:$requestCode|hour:$hour|min:$minute|note:continue_attempt\n"
                         sp.edit().putString("schedule_error_log", prev + entry).apply()
@@ -240,7 +240,7 @@ class AddMedicineActivity : Activity() {
             // 记录已安排的闹钟，便于排查（requestCode->time）
             Log.i("MedicineDebug", "Alarm scheduled: req=$requestCode at ${cal.time}")
             try {
-                val sp = getSharedPreferences(com.itcast.lib_base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
+                val sp = getSharedPreferences(com.itcast.lib.base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
                 val prev = sp.getString("scheduled_alarms", "") ?: ""
                 val entry = "${System.currentTimeMillis()}|scheduled|req:$requestCode|hour:$hour|min:$minute|seed:$uniqueSeed\n"
                 sp.edit().putString("scheduled_alarms", prev + entry).apply()
@@ -251,7 +251,7 @@ class AddMedicineActivity : Activity() {
             Log.e("MedicineDebug", "schedule exact alarm failed: req=$requestCode err=${e.message}")
             e.printStackTrace()
             try {
-                val sp = getSharedPreferences(com.itcast.lib_base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
+                val sp = getSharedPreferences(com.itcast.lib.base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
                 val prev = sp.getString("schedule_error_log", "") ?: ""
                 val entry = "${System.currentTimeMillis()}|schedule_error|req:$requestCode|err:${e.message}\n"
                 sp.edit().putString("schedule_error_log", prev + entry).apply()

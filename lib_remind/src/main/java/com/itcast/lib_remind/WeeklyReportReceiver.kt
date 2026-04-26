@@ -8,7 +8,7 @@ import android.content.pm.PackageManager
 import android.telephony.SmsManager
 import android.util.Log
 import android.widget.Toast
-import com.itcast.lib_base1.AppPrefs
+import com.itcast.lib.base1.AppPrefs
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale

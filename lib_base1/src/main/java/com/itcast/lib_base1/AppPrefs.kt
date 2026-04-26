@@ -1,4 +1,4 @@
-package com.itcast.lib_base1
+package com.itcast.lib.base1
 
 object AppPrefs {
     const val MEDICINE_SP = "medicine_sp"

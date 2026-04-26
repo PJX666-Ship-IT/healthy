@@ -15,7 +15,7 @@ import android.util.Log
 import android.content.BroadcastReceiver
 import android.content.IntentFilter
 import android.content.Context
-import com.itcast.lib_base1.AppPrefs
+import com.itcast.lib.base1.AppPrefs
 import com.itcast.lib_remind.WeeklyReportReceiver
 import com.itcast.module.health.R
 import java.util.*

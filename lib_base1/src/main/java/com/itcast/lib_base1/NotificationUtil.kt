@@ -1,4 +1,4 @@
-package com.itcast.lib_base1
+package com.itcast.lib.base1
 
 import android.Manifest
 import android.app.NotificationChannel
