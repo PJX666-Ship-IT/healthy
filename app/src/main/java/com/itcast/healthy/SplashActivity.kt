@@ -15,7 +15,6 @@ import android.provider.Settings
 import android.util.Log
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import com.itcast.lib_base1.AppPrefs
 import com.itcast.module_user.LoginActivity
 
@@ -34,7 +33,7 @@ class SplashActivity : Activity() {
         tvTip = findViewById(R.id.tv_tip)
         sp = getSharedPreferences(AppPrefs.APP_CONFIG, MODE_PRIVATE)
 
-        // 集中申请所有关键权限（包括精确闹钟），并显示国产ROM设置引导
+        // 集中申请所有关键权限（包括精确闹钟）
         requestAllNecessaryPermissions()
 
         val isFirstRun = sp.getBoolean("is_first_run", true)
@@ -88,7 +87,7 @@ class SplashActivity : Activity() {
                     val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
                         data = Uri.parse("package:$packageName")
                     }
-                    // 不自动弹出，可以在主界面再引导
+                    // 不自动弹出，可在主界面再引导
                 } catch (e: Exception) {
                     Log.e("SplashActivity", "无法打开电池优化设置", e)
                 }
@@ -101,10 +100,10 @@ class SplashActivity : Activity() {
 
     /**
      * 显示针对小米、华为等机型的权限设置引导
-     * 用户拒绝也不会阻止进入登录页面
+     * 使用原生 AlertDialog，不依赖 AppCompat 主题
      */
     private fun showDeviceSpecificPermissionGuide() {
-        AlertDialog.Builder(this)
+        android.app.AlertDialog.Builder(this)
             .setTitle("重要权限设置")
             .setMessage(
                 "为确保用药提醒能准时全屏弹出，请根据您的手机品牌完成以下设置：\n\n" +
@@ -120,7 +119,6 @@ class SplashActivity : Activity() {
                     }
                     startActivity(intent)
                 } catch (e: Exception) {
-                    // 打开设置主页作为降级
                     startActivity(Intent(Settings.ACTION_SETTINGS))
                 }
             }
