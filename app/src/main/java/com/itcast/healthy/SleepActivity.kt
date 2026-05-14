@@ -6,7 +6,7 @@ import android.content.SharedPreferences
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
-import com.itcast.lib.base1.AppPrefs
+import com.itcast.lib_base1.AppPrefs
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -22,12 +22,15 @@ class SleepActivity : Activity() {
 
         tvStatus = findViewById(R.id.tv_status)
         tvTime = findViewById(R.id.tv_time)
-    sp = getSharedPreferences(AppPrefs.SLEEP_DB, Context.MODE_PRIVATE)
+        sp = getSharedPreferences(AppPrefs.SLEEP_DB, Context.MODE_PRIVATE)
 
         findViewById<Button>(R.id.btn_back).setOnClickListener { finish() }
 
-        // 启动睡眠监测服务
-        startService(android.content.Intent(this, SleepMonitorService::class.java))
+        // 启动监测
+        try {
+            startService(android.content.Intent(this, SleepMonitorService::class.java))
+        } catch (e: Exception) {
+        }
     }
 
     private fun loadSleepData() {

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="32dp">
+
+    <TextView
+        android:id="@+id/tv_alert_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="28sp"
+        android:textColor="#D32F2F"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tv_alert_detail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:textSize="20sp"
+        android:textColor="#333333"
+        android:gravity="center" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/btn_snooze"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="稍后提醒 (10分钟)"
+            android:backgroundTint="#FFA000" />
+
+        <Button
+            android:id="@+id/btn_taken"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="已服用"
+            android:backgroundTint="#2ECC71"
+            android:layout_marginStart="16dp" />
+    </LinearLayout>
+</LinearLayout>

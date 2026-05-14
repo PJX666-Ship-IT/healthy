@@ -5,113 +5,115 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="#f8f9fa"
-    android:padding="24dp">
+    android:paddingTop="80dp"
+    android:paddingBottom="24dp"
+    android:paddingHorizontal="24dp">
 
     <!-- 顶部标题栏 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:orientation="horizontal"
+android:gravity="center_vertical">
 
-        <Button
-            android:id="@+id/btn_back"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:padding="8dp"
-            android:text="← 返回"
-            android:textSize="18sp"
-            android:textColor="#333333"
-            android:background="#f1f5f9"/>
+<Button
+    android:id="@+id/btn_back"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minHeight="48dp"
+    android:padding="8dp"
+    android:text="← 返回"
+    android:textSize="18sp"
+    android:textColor="#333333"
+    android:background="#f1f5f9"/>
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1"/>
+<View
+    android:layout_width="0dp"
+    android:layout_height="0dp"
+    android:layout_weight="1"/>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="血压血糖历史"
-            android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="16sp"
-            android:autoSizeMaxTextSize="28sp"
-            android:autoSizeStepGranularity="2sp"
-            android:textStyle="bold"
-            android:textColor="#2c3e50"/>
-    </LinearLayout>
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="血压血糖历史"
+    android:autoSizeTextType="uniform"
+    android:autoSizeMinTextSize="16sp"
+    android:autoSizeMaxTextSize="28sp"
+    android:autoSizeStepGranularity="2sp"
+    android:textStyle="bold"
+    android:textColor="#2c3e50"/>
+</LinearLayout>
 
     <!-- 日期切换 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:layout_marginTop="24dp"
-        android:orientation="horizontal">
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:gravity="center"
+android:layout_marginTop="24dp"
+android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/prev"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:paddingHorizontal="12dp"
-            android:text="前一天"
-            android:textSize="18sp"
-            android:textColor="#ffffff"
-            android:background="#3498db"/>
+<Button
+    android:id="@+id/prev"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minHeight="48dp"
+    android:paddingHorizontal="12dp"
+    android:text="前一天"
+    android:textSize="18sp"
+    android:textColor="#ffffff"
+    android:background="#3498db"/>
 
-        <TextView
-            android:id="@+id/tv_date"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="2025-01-01"
-            android:textSize="24sp"
-            android:textColor="#333333"
-            android:layout_marginHorizontal="20dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:padding="12dp"
-            android:background="#ffffff"/>
+<TextView
+    android:id="@+id/tv_date"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="2025-01-01"
+    android:textSize="24sp"
+    android:textColor="#333333"
+    android:layout_marginHorizontal="20dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:padding="12dp"
+    android:background="#ffffff"/>
 
-        <Button
-            android:id="@+id/next"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:paddingHorizontal="12dp"
-            android:text="后一天"
-            android:textSize="18sp"
-            android:textColor="#ffffff"
-            android:background="#3498db"/>
-    </LinearLayout>
+<Button
+    android:id="@+id/next"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minHeight="48dp"
+    android:paddingHorizontal="12dp"
+    android:text="后一天"
+    android:textSize="18sp"
+    android:textColor="#ffffff"
+    android:background="#3498db"/>
+</LinearLayout>
 
     <!-- 历史记录展示 -->
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp">
+<ScrollView
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginTop="24dp">
 
-        <TextView
-            android:id="@+id/tv_record"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#ffffff"
-            android:padding="24dp"
-            android:textSize="24sp"
-            android:textColor="#333333"
-            android:lineSpacingMultiplier="1.4"/>
-    </ScrollView>
+<TextView
+    android:id="@+id/tv_record"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#ffffff"
+    android:padding="24dp"
+    android:textSize="24sp"
+    android:textColor="#333333"
+    android:lineSpacingMultiplier="1.4"/>
+</ScrollView>
 
     <!-- 清除当天记录按钮（用于用户纠错） -->
-    <Button
-        android:id="@+id/btn_clear_today"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="清除当天记录"
-        android:textSize="16sp"
-        android:layout_marginTop="12dp"
-        android:background="#e74c3c"
-        android:textColor="#ffffff"/>
+<Button
+android:id="@+id/btn_clear_today"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:text="清除当天记录"
+android:textSize="16sp"
+android:layout_marginTop="12dp"
+android:background="#e74c3c"
+android:textColor="#ffffff"/>
 
-</LinearLayout>
+    </LinearLayout>

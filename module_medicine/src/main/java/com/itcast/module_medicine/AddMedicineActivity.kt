@@ -1,28 +1,31 @@
 package com.itcast.module_medicine
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlarmManager
-import android.app.PendingIntent
 import android.app.TimePickerDialog
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.os.Build
-import android.util.Log
 import android.net.Uri
-import android.provider.Settings
+import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
+import android.provider.Settings
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import com.itcast.lib.base1.AppPrefs
-import com.itcast.lib.base1.Medicine
+import com.itcast.lib_base1.AppPrefs
+import com.itcast.lib_base1.Medicine
 import com.itcast.lib_remind.MedicineReceiver
 import com.itcast.module.medicine.R
-import java.util.Calendar
+import java.util.*
 
 class AddMedicineActivity : Activity() {
 
@@ -33,6 +36,7 @@ class AddMedicineActivity : Activity() {
     private lateinit var tvTimeList: TextView
 
     private val selectedTimeList = mutableListOf<String>()
+    private var editMedicineId: String? = null // 非空时编辑模式
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,42 +48,52 @@ class AddMedicineActivity : Activity() {
         btnSelectTime = findViewById(R.id.btn_select_time)
         tvTimeList = findViewById(R.id.tv_time_list)
 
-        // 选择时间
-        btnSelectTime.setOnClickListener {
-            showTimePicker()
-        }
+        btnSelectTime.setOnClickListener { showTimePicker() }
+        findViewById<Button>(R.id.btn_save).setOnClickListener { saveMedicine() }
+        findViewById<Button>(R.id.btn_cancel).setOnClickListener { finish() }
 
-        // 保存
-        findViewById<Button>(R.id.btn_save).setOnClickListener {
-            saveMedicine()
-        }
+        // 权限请求
+        requestExactAlarmPermission()
+        requestIgnoreBatteryOptimization()
+        requestNotificationPermission()
 
-        // 取消
-        findViewById<Button>(R.id.btn_cancel).setOnClickListener {
-            finish()
+        // 检查是否为编辑模式
+        editMedicineId = intent.getStringExtra("edit_medicine_id")
+        if (editMedicineId != null) {
+            loadMedicineData(editMedicineId!!)
         }
     }
 
-    // 时间选择弹窗
+    private fun loadMedicineData(medicineId: String) {
+        val sp = getSharedPreferences(AppPrefs.MEDICINE_SP, MODE_PRIVATE)
+        val json = sp.getString("medicine_list", "") ?: return
+        val type = object : TypeToken<List<Medicine>>() {}.type
+        val list: List<Medicine> = Gson().fromJson(json, type)
+        val med = list.find { it.id == medicineId } ?: return
+
+        etName.setText(med.name)
+        etPillNum.setText(med.pillNum)
+        etDesc.setText(med.desc)
+        selectedTimeList.clear()
+        selectedTimeList.addAll(med.timeList)
+        refreshTimeText()
+    }
+
     private fun showTimePicker() {
         val cal = Calendar.getInstance()
-        val hour = cal.get(Calendar.HOUR_OF_DAY)
-        val minute = cal.get(Calendar.MINUTE)
-
         TimePickerDialog(this, { _, h, m ->
             val time = String.format("%02d:%02d", h, m)
             if (!selectedTimeList.contains(time)) {
                 selectedTimeList.add(time)
                 refreshTimeText()
             }
-        }, hour, minute, true).show()
+        }, cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE), true).show()
     }
 
     private fun refreshTimeText() {
         tvTimeList.text = "已选时段：${selectedTimeList.joinToString(" / ")}"
     }
 
-    // 保存药品 + 设置闹钟
     private fun saveMedicine() {
         val name = etName.text.toString().trim()
         val pillNum = etPillNum.text.toString().trim()
@@ -94,169 +108,91 @@ class AddMedicineActivity : Activity() {
             return
         }
 
-        // 读取本地数据并写入，同时对闹钟设置做防护，避免在某些定制系统上崩溃
-        try {
-            val sp = getSharedPreferences(AppPrefs.MEDICINE_SP, MODE_PRIVATE)
-            val json = sp.getString("medicine_list", "")
-            val list = mutableListOf<Medicine>()
+        val sp = getSharedPreferences(AppPrefs.MEDICINE_SP, MODE_PRIVATE)
+        val json = sp.getString("medicine_list", "")
+        val type = object : TypeToken<MutableList<Medicine>>() {}.type
+        val list: MutableList<Medicine> = if (json.isNullOrEmpty()) mutableListOf()
+        else Gson().fromJson(json, type)
 
-            if (!json.isNullOrEmpty()) {
-                val type = object : TypeToken<MutableList<Medicine>>() {}.type
-                val tempList: MutableList<Medicine> = Gson().fromJson(json, type)
-                list.addAll(tempList)
-            }
-
-            // 添加新药品
-            list.add(Medicine(name, pillNum, selectedTimeList, desc))
-            sp.edit().putString("medicine_list", Gson().toJson(list)).apply()
-
-            // 为每个时间设置闹钟（每次单独捕获异常以保证不会中断整个保存流程）
-            selectedTimeList.forEach { time ->
-                try {
-                    val parts = time.split(":")
-                    if (parts.size < 2) return@forEach
-                    val h = parts[0].toIntOrNull() ?: return@forEach
-                    val m = parts[1].toIntOrNull() ?: return@forEach
-                    setAlarm(h, m, pillNum, desc, name)
-                } catch (t: Throwable) {
-                    // 记录但不抛出，继续处理其它时间
-                    t.printStackTrace()
+        // 编辑模式：取消旧闹钟并移除旧数据
+        if (editMedicineId != null) {
+            val oldMed = list.find { it.id == editMedicineId } ?: return
+            oldMed.timeList.forEach { time ->
+                val parts = time.split(":")
+                if (parts.size == 2) {
+                    val hour = parts[0].toIntOrNull() ?: return@forEach
+                    val minute = parts[1].toIntOrNull() ?: return@forEach
+                    MedicineReceiver.cancelReminderAlarm(this, oldMed.id, hour, minute)
                 }
             }
+            list.remove(oldMed)
+        }
 
-            // 更新当天应有的闹钟总数（medicine_total_yyyy-MM-dd），用于打卡统计
-            try {
-                val spCheck = getSharedPreferences(com.itcast.lib.base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
-                // 计算当前所有药品每天应触发的次数（简单合计每个药品的时间数）
-                val allJson = sp.getString("medicine_list", "")
-                val listType = object : com.google.gson.reflect.TypeToken<MutableList<com.itcast.lib.base1.Medicine>>() {}.type
-                val allList: MutableList<com.itcast.lib.base1.Medicine> = if (!allJson.isNullOrEmpty()) Gson().fromJson(allJson, listType) else mutableListOf()
-                var total = 0
-                allList.forEach { mm -> total += (mm.timeList?.size ?: 0) }
-                val today = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date())
-                spCheck.edit().putInt("medicine_total_$today", if (total <= 0) 1 else total).apply()
-                // 初始化当天已服药计数为0（若尚未存在）
-                if (!spCheck.contains("medicine_take_$today")) spCheck.edit().putInt("medicine_take_$today", 0).apply()
-            } catch (e: Exception) {
-                e.printStackTrace()
+        // 创建新药品（编辑时使用原ID，新增则生成新ID）
+        val newMed = Medicine(
+            id = editMedicineId ?: UUID.randomUUID().toString(),
+            name = name,
+            pillNum = pillNum,
+            timeList = selectedTimeList.toList(),
+            desc = desc
+        )
+        list.add(newMed)
+        sp.edit().putString("medicine_list", Gson().toJson(list)).apply()
+
+        // 注册新闹钟
+        selectedTimeList.forEach { time ->
+            val parts = time.split(":")
+            if (parts.size == 2) {
+                val hour = parts[0].toIntOrNull() ?: return@forEach
+                val minute = parts[1].toIntOrNull() ?: return@forEach
+                MedicineReceiver.setReminderAlarm(
+                    this, newMed.id, hour, minute, pillNum, name, desc, false
+                )
             }
+        }
 
-            Toast.makeText(this, "添加成功，每天定时提醒", Toast.LENGTH_SHORT).show()
-            finish()
-        } catch (e: Exception) {
-            e.printStackTrace()
-            Toast.makeText(this, "保存失败: ${e.message}", Toast.LENGTH_LONG).show()
+        Toast.makeText(this, if (editMedicineId != null) "修改成功" else "添加成功", Toast.LENGTH_SHORT).show()
+        finish()
+    }
+
+    // ========== 权限处理 ==========
+    private fun requestExactAlarmPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            if (!alarmManager.canScheduleExactAlarms()) {
+                try {
+                    startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
         }
     }
 
-    // ✅ 修复闹钟（兼容所有版本、每天重复、到点必响）
-    private fun setAlarm(hour: Int, minute: Int, count: String, note: String, uniqueSeed: String) {
-        val alarmManager = getSystemService(ALARM_SERVICE) as AlarmManager
-        val intent = Intent(this, MedicineReceiver::class.java).apply {
-            // 🔥 我只改了这里：去掉 Intent. 前缀
-            putExtra("count", count)
-            putExtra("note", note)
-            putExtra("time_hour", hour)
-            putExtra("time_minute", minute)
-            putExtra("seed", uniqueSeed)
-        }
-
-        // deterministic id: minute of day XOR seed hash
-        val base = hour * 60 + minute
-        var requestCode = base xor uniqueSeed.hashCode()
-        if (requestCode == Int.MIN_VALUE) requestCode = 0
-        if (requestCode < 0) requestCode = -requestCode
-
-        val piFlags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE else PendingIntent.FLAG_UPDATE_CURRENT
-        val pi = try {
-            val p = PendingIntent.getBroadcast(this, requestCode, intent, piFlags)
-            Log.i("MedicineDebug", "PendingIntent created: req=$requestCode hour=$hour minute=$minute seed=$uniqueSeed")
-            p
-        } catch (e: Exception) {
-            e.printStackTrace()
-            // 记录 PendingIntent 创建失败
-            try {
-                    val sp = getSharedPreferences(com.itcast.lib.base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
-                val prev = sp.getString("schedule_error_log", "") ?: ""
-                val entry = "${System.currentTimeMillis()}|pi_error|req:$requestCode|hour:$hour|min:$minute|err:${e.message}\n"
-                sp.edit().putString("schedule_error_log", prev + entry).apply()
-            } catch (ee: Exception) {
-                ee.printStackTrace()
-            }
-            return
-        }
-
-        val cal = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, hour)
-            set(Calendar.MINUTE, minute)
-            set(Calendar.SECOND, 0)
-            if (timeInMillis < System.currentTimeMillis()) {
-                add(Calendar.DAY_OF_MONTH, 1)
-            }
-        }
-
-        // Before scheduling exact alarms, ensure the app is allowed to schedule exact alarms (Android 12+)
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                // canScheduleExactAlarms requires API 31+
-                if (!alarmManager.canScheduleExactAlarms()) {
-                    // 无法调度精确闹钟：提示用户，但继续尝试用较高优先级的 setExactAndAllowWhileIdle() 进行安排，
-                    // 避免直接返回导致闹钟完全未注册
-                    try {
-                        val req = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
-                            data = Uri.parse("package:$packageName")
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        }
-                        startActivity(req)
-                    } catch (ie: Exception) {
-                        ie.printStackTrace()
-                    }
-                    Toast.makeText(this, "系统限制了精确闹钟，请在设置中允许精确闹钟；仍将尝试注册闹钟以保证提醒", Toast.LENGTH_LONG).show()
-                    try {
-                        val sp = getSharedPreferences(com.itcast.lib.base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
-                        val prev = sp.getString("schedule_error_log", "") ?: ""
-                        val entry = "${System.currentTimeMillis()}|schedule_denied_but_continue|req:$requestCode|hour:$hour|min:$minute|note:continue_attempt\n"
-                        sp.edit().putString("schedule_error_log", prev + entry).apply()
-                    } catch (ee: Exception) {
-                        ee.printStackTrace()
-                    }
-                    // do not return; continue to scheduling fallback below
+    @SuppressLint("ServiceCast")
+    private fun requestIgnoreBatteryOptimization() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+            if (!pm.isIgnoringBatteryOptimizations(packageName)) {
+                try {
+                    startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+                        data = Uri.parse("package:$packageName")
+                    })
+                } catch (e: Exception) {
+                    e.printStackTrace()
                 }
             }
-        } catch (t: Throwable) {
-            // ignore and continue to attempt scheduling
-            t.printStackTrace()
         }
+    }
 
-        // Use exact alarms for better reliability; repeat by re-scheduling on receive
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pi)
-            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-                alarmManager.setExact(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pi)
-            } else {
-                alarmManager.set(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pi)
-            }
-            // 记录已安排的闹钟，便于排查（requestCode->time）
-            Log.i("MedicineDebug", "Alarm scheduled: req=$requestCode at ${cal.time}")
-            try {
-                val sp = getSharedPreferences(com.itcast.lib.base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
-                val prev = sp.getString("scheduled_alarms", "") ?: ""
-                val entry = "${System.currentTimeMillis()}|scheduled|req:$requestCode|hour:$hour|min:$minute|seed:$uniqueSeed\n"
-                sp.edit().putString("scheduled_alarms", prev + entry).apply()
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        } catch (e: Exception) {
-            Log.e("MedicineDebug", "schedule exact alarm failed: req=$requestCode err=${e.message}")
-            e.printStackTrace()
-            try {
-                val sp = getSharedPreferences(com.itcast.lib.base1.AppPrefs.MEDICINE_CHECK, MODE_PRIVATE)
-                val prev = sp.getString("schedule_error_log", "") ?: ""
-                val entry = "${System.currentTimeMillis()}|schedule_error|req:$requestCode|err:${e.message}\n"
-                sp.edit().putString("schedule_error_log", prev + entry).apply()
-            } catch (ee: Exception) {
-                ee.printStackTrace()
+    private fun requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                ActivityCompat.requestPermissions(
+                    this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1001
+                )
             }
         }
     }

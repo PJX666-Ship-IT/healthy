@@ -3,17 +3,11 @@ package com.itcast.module_health
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
 import android.util.Log
-import com.itcast.lib.base1.AppPrefs
+import com.itcast.lib_base1.AppPrefs
 import java.text.SimpleDateFormat
 import java.util.*
 
-/**
- * 接收定时快照和最终写入事件：
- * - ACTION_HEALTH_SNAPSHOT: 在 12:00/18:00/24:00 触发，写入 snapshot_yyyy-MM-dd_HH:mm
- * - ACTION_HEALTH_FINALIZE: 在 01:00 触发，读取当天所有 snapshot 并将最后一次写入 HEALTH_DATA 的 final_yyyy-MM-dd
- */
 class HealthSnapshotReceiver : BroadcastReceiver() {
 
     companion object {
@@ -33,19 +27,13 @@ class HealthSnapshotReceiver : BroadcastReceiver() {
 
             when (intent.action) {
                 ACTION_HEALTH_SNAPSHOT -> {
-                    // 将当前快照写入 snapshot_yyyy-MM-dd_HH:mm
                     val key = "snapshot_${date}_$time"
-                    // 从 HEALTH_HISTORY 读取当天最后一条记录（若有）并保存为快照内容
-                    val hist = context.getSharedPreferences(AppPrefs.HEALTH_HISTORY, Context.MODE_PRIVATE)
-                    val dayData = hist.getString(date, "") ?: ""
-                    // 只保存最后一条（若有）
-                    val parts = dayData.split("------------------------").map { it.trim() }.filter { it.isNotEmpty() }
-                    val last = if (parts.isNotEmpty()) parts.last() else dayData
-                    sp.edit().putString(key, last).apply()
-                    Log.i("HealthSnapshot", "snapshot saved: $key")
+                    val finalRecord = buildFinalRecord(context, date) // ✅ 这里统一构建包含步数、睡眠的完整记录
+                    sp.edit().putString(key, finalRecord).apply()
+                    Log.i("HealthSnapshot", "快照已保存：$key")
                 }
+
                 ACTION_HEALTH_FINALIZE -> {
-                    // 在凌晨 1:00，读取当天所有 snapshot_*，取最新一个写入 final_yyyy-MM-dd
                     val prefix = "snapshot_${date}_"
                     val all = sp.all.keys.filter { it.startsWith(prefix) }.sorted()
                     if (all.isNotEmpty()) {
@@ -53,16 +41,59 @@ class HealthSnapshotReceiver : BroadcastReceiver() {
                         val lastVal = sp.getString(lastKey, "") ?: ""
                         val finalKey = "final_${date}"
                         sp.edit().putString(finalKey, lastVal).apply()
-                        Log.i("HealthSnapshot", "finalized $finalKey from $lastKey")
-                        // 同时发出保存广播，通知 UI 刷新
+
                         val b = Intent("com.itcast.healthy.ACTION_HEALTH_SAVED")
                         b.putExtra("date", date)
                         context.sendBroadcast(b)
+                        Log.i("HealthSnapshot", "最终化完成：$finalKey")
                     }
                 }
             }
         } catch (e: Exception) {
-            Log.e("HealthSnapshot", "snapshot error", e)
+            Log.e("HealthSnapshot", "快照出错", e)
         }
+    }
+
+    // ======================
+    // ✅ 核心：自动把 血压血糖 + 步数 + 睡眠 + 用药 合成一条完整健康数据
+    // ======================
+    private fun buildFinalRecord(context: Context, date: String): String {
+        val spHealth = context.getSharedPreferences(AppPrefs.HEALTH_DATA, Context.MODE_PRIVATE)
+        val spHistory = context.getSharedPreferences(AppPrefs.HEALTH_HISTORY, Context.MODE_PRIVATE)
+        val spSleep = context.getSharedPreferences(AppPrefs.SLEEP_DB, Context.MODE_PRIVATE)
+
+        // 1. 取最后一次血压血糖心率
+        val dayData = spHistory.getString(date, "") ?: ""
+        val parts = dayData.split("------------------------")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+        val lastRecord = if (parts.isNotEmpty()) parts.last() else ""
+
+        // 2. 步数
+        val step = spHealth.getInt("step_$date", 0)
+
+        // 3. 睡眠
+        val sleepMs = spSleep.getLong("sleep_$date", 0)
+        val sleepHour = String.format("%.1f", sleepMs / 1000.0 / 3600)
+
+        // 4. 用药
+        val medicine = spHealth.getString("medicine_$date", "none")
+
+        // 拼接最终完整记录
+        val sb = StringBuilder()
+        if (lastRecord.isNotEmpty()) {
+            sb.append(lastRecord)
+            sb.append("\n")
+        }
+        if (step > 0) {
+            sb.append("步数：$step\n")
+        }
+        if (sleepMs > 0) {
+            sb.append("睡眠：${sleepHour}h\n")
+        }
+        if (medicine != "none") {
+            sb.append("用药状态：$medicine\n")
+        }
+        return sb.toString().trim()
     }
 }

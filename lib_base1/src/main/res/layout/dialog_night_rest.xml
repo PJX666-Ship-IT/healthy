@@ -12,6 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="🌙 休息提醒"
+        android:textSize="30sp"
         android:autoSizeTextType="uniform"
         android:autoSizeMinTextSize="16sp"
         android:autoSizeMaxTextSize="32sp"

@@ -5,7 +5,7 @@ import android.content.SharedPreferences
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
-import com.itcast.lib.base1.AppPrefs
+import com.itcast.lib_base1.AppPrefs
 import com.itcast.module.health.R
 import java.text.SimpleDateFormat
 import java.util.*
@@ -22,8 +22,7 @@ class DoctorAdviceActivity : Activity() {
         tvAdvice = findViewById(R.id.tv_advice)
         findViewById<Button>(R.id.btn_back).setOnClickListener { finish() }
 
-    sp = getSharedPreferences(AppPrefs.HEALTH_DATA, MODE_PRIVATE)
-
+        sp = getSharedPreferences(AppPrefs.HEALTH_DATA, MODE_PRIVATE)
         showAdviceByYesterdayData()
     }
 
@@ -36,44 +35,49 @@ class DoctorAdviceActivity : Activity() {
         val step = sp.getInt("step_$yesterday", -1)
         val sleepHour = sp.getFloat("sleep_$yesterday", -1f)
 
-        // 1) 用药状态（normal/late/miss）
+        // 用药状态
         val medicineStatus = sp.getString("medicine_$yesterday", "none")
-        // 2) 打卡次数（和你弹窗/历史记录一致）
+        // 打卡次数
         val takeCount = sp.getInt("medicine_take_$yesterday", 0)
-        val totalCount = sp.getInt("medicine_total_$yesterday", 2)
+        val totalCount = sp.getInt("medicine_total_$yesterday", 0)
 
         if (bpHigh == -1 && bpLow == -1 && sugar == -1f && step == -1 && sleepHour == -1f
-            && medicineStatus == "none" && takeCount == 0
+            && medicineStatus == "none" && totalCount == 0
         ) {
-            tvAdvice.text = "📝 你还没有任何健康记录，医师暂时无法给出建议。\n\n请先记录血压、血糖、运动、睡眠等数据。\n\n医师会通过前一天的数据给你最恰当的建议"
+            tvAdvice.text = "📝 你还没有任何健康记录，医师暂时无法给出建议。\n\n" +
+                    "请先记录血压、血糖、运动、睡眠等数据。\n\n" +
+                    "医师会通过前一天的数据给你最恰当的建议"
             return
         }
 
         val sb = StringBuilder()
         sb.append("📅 日期：$yesterday（前一天数据）\n\n")
 
-        // ========== 用药打卡（同步你新的逻辑） ==========
-        if (medicineStatus != "none" || totalCount > 0) {
+        // ========== 用药打卡（仅在有用药计划时显示详细次数） ==========
+        if (totalCount > 0) {
             sb.append("【用药打卡情况】\n")
             sb.append("• 每日计划：$totalCount 次\n")
             sb.append("• 已打卡：$takeCount 次\n")
 
             when {
-                takeCount <= 0 -> {
-                    sb.append("❌ 未打卡\n")
-                }
-                takeCount < totalCount -> {
-                    sb.append("⚠️ 打卡完成一半\n")
-                }
-                else -> {
-                    sb.append("✅ 打卡已全部完成\n")
-                }
+                takeCount <= 0 -> sb.append("❌ 未打卡\n")
+                takeCount < totalCount -> sb.append("⚠️ 打卡完成一半\n")
+                else -> sb.append("✅ 打卡已全部完成\n")
             }
 
             when (medicineStatus) {
                 "normal" -> sb.append("• 整体：按时服药 ✅\n\n")
                 "late" -> sb.append("• 整体：延迟服药 ⚠️\n\n")
                 "miss" -> sb.append("• 整体：漏服 ❌\n\n")
+                else -> sb.append("\n")
+            }
+        } else if (medicineStatus != "none") {
+            // 没有计划但记录了状态（理论上不会，但保留兼容）
+            sb.append("【用药状态】\n")
+            when (medicineStatus) {
+                "normal" -> sb.append("按时服药 ✅\n\n")
+                "late" -> sb.append("延迟服药 ⚠️\n\n")
+                "miss" -> sb.append("漏服 ❌\n\n")
                 else -> sb.append("\n")
             }
         }
@@ -121,7 +125,7 @@ class DoctorAdviceActivity : Activity() {
         // 综合建议
         sb.append("【综合医师建议】\n")
         val hasProblem = (bpHigh >= 140) || (sugar >= 7.0f) || (step < 2000) || (sleepHour < 5)
-                || (medicineStatus == "miss") || (takeCount < totalCount && totalCount > 0)
+                || (medicineStatus == "miss") || (totalCount > 0 && takeCount < totalCount)
         if (hasProblem) {
             sb.append("💡 建议规律作息、清淡饮食、按时服药、适度运动，身体会越来越稳定。")
         } else {

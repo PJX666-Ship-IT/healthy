@@ -50,5 +50,12 @@
         android:textSize="26sp"
         android:textColor="#333333"
         android:layout_marginTop="20dp"/>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="本功能只作为参考"
+        android:textSize="26sp"
+        android:textColor="#333333"
+        android:layout_marginTop="20dp"/>
 
 </LinearLayout>

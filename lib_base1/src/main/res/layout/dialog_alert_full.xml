@@ -12,6 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="🔔 服药时间到！"
+        android:textSize="30sp"
         android:autoSizeTextType="uniform"
         android:autoSizeMinTextSize="20sp"
         android:autoSizeMaxTextSize="36sp"

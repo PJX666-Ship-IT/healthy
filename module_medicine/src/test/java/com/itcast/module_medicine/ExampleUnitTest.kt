@@ -1,4 +1,4 @@
-package com.itcast.module_medicine
+package com.itcast.module.medicine
 
 import org.junit.Test
 

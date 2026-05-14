@@ -98,8 +98,6 @@ class AIActivity : Activity() {
         }
     }
 
-    // ====================== 这里是 100% 正确的语音识别代码 ======================
-    // 开始语音识别（讯飞官方稳定版）
     private fun startVoice() {
         Toast.makeText(this, "🎤 请说话", Toast.LENGTH_SHORT).show()
         mIat?.startListening(object : RecognizerListener {
@@ -107,10 +105,8 @@ class AIActivity : Activity() {
             override fun onBeginOfSpeech() {}
             override fun onEndOfSpeech() {}
 
-            // 官方标准结果回调
             override fun onResult(result: RecognizerResult, isLast: Boolean) {
                 var text = parseIatResult(result.resultString)
-                // 过滤掉多余的句号、空格
                 text = text.trim().trimEnd('。')
                 if (text.isNotEmpty()) {
                     inputMsg.setText(text)
@@ -122,17 +118,10 @@ class AIActivity : Activity() {
                 Toast.makeText(this@AIActivity, "错误：${speechError.errorDescription}", Toast.LENGTH_SHORT).show()
             }
 
-            override fun onEvent(
-                p0: Int,
-                p1: Int,
-                p2: Int,
-                p3: Bundle?
-            ) {
-            }
+            override fun onEvent(p0: Int, p1: Int, p2: Int, p3: Bundle?) {}
         })
     }
 
-    // 讯飞官方JSON解析（绝对不会空）
     private fun parseIatResult(result: String): String {
         val sb = StringBuilder()
         try {

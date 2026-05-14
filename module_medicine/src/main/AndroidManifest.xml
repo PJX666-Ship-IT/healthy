@@ -2,9 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <!-- 注册模块里的所有 Activity，写全类名 -->
-        <activity android:name="com.itcast.module_medicine.AddMedicineActivity" />
-        <activity android:name="com.itcast.module_medicine.FullScreenAlertActivity" />
-        <activity android:name="com.itcast.module_medicine.MedicineActivity" />
-        <activity android:name="com.itcast.module_medicine.MedicineCheckHistoryActivity" />
+        <activity android:name="com.itcast.module.medicine.com.itcast.module_medicine.AddMedicineActivity" />
+        <activity android:name="com.itcast.module.medicine.com.itcast.module_medicine.FullScreenAlertActivity" />
+        <activity android:name="com.itcast.module.medicine.com.itcast.module_medicine.MedicineActivity" />
+        <activity android:name="com.itcast.module.medicine.com.itcast.module_medicine.MedicineCheckHistoryActivity" />
     </application>
 </manifest>

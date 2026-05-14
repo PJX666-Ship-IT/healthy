@@ -17,6 +17,7 @@
         android:autoSizeMaxTextSize="42sp"
         android:autoSizeStepGranularity="2sp"
         android:textStyle="bold"
+        android:textSize="20sp"
         android:textColor="#2c3e50"
         android:layout_marginBottom="40dp"/>
 
@@ -24,7 +25,7 @@
         android:id="@+id/et_user"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="56dp"
+        android:minHeight="70dp"
         android:hint="请输入注册手机号"
         android:textSize="20sp"
         android:textColor="#333333"

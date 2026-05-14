@@ -3,145 +3,189 @@ package com.itcast.healthy
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.view.MotionEvent
 import android.view.View
-import android.widget.Button
+import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
+import android.widget.TextView
+import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.itcast.lib_remind.NightRestReceiver
 import com.itcast.module_health.CallActivity
 import com.itcast.module_health.DataActivity
 import com.itcast.module_health.DoctorAdviceActivity
 import com.itcast.module_health.RecordActivity
 import com.itcast.module_medicine.MedicineActivity
 import com.itcast.module_user.UserActivity
+import java.util.*
 
 class MainActivity : Activity() {
-    private lateinit var floatAiBtn: View
-    private var lastX = 0f
-    private var lastY = 0f
+    private var touchX = 0f
+    private var touchY = 0f
     private var screenWidth = 0
     private var screenHeight = 0
+    private var statusBarHeight = 0
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // 请求通知权限 (Android 13+)
+        // 启动后台保活服务
+        val serviceIntent = Intent(this, KeepLiveService::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            startForegroundService(serviceIntent)
+        } else {
+            startService(serviceIntent)
+        }
+
+        // 通知权限 (Android 13+)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
                 ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1001)
             }
         }
 
-        // 获取屏幕宽高
+        // 获取屏幕尺寸
         val display = windowManager.defaultDisplay
         val size = android.graphics.Point()
         display.getSize(size)
         screenWidth = size.x
         screenHeight = size.y
 
-        // ====================== 可拖动 AI 悬浮球（已修复报错） ======================
-        val rootView = findViewById<FrameLayout>(android.R.id.content)
-        floatAiBtn = Button(this).apply {
+        val resourceId = resources.getIdentifier("status_bar_height", "dimen", "android")
+        statusBarHeight = if (resourceId > 0) resources.getDimensionPixelSize(resourceId) else 0
+
+        // 悬浮机器人
+        val decorView = window.decorView as FrameLayout
+        val floatRobot = TextView(this).apply {
             text = "🤖"
-            textSize = 22f
-            setBackgroundColor(0xFF64B5F6.toInt())
+            textSize = 28f
             setTextColor(0xFFFFFFFF.toInt())
-            isClickable = true
-            isEnabled = true
-
-            layoutParams = FrameLayout.LayoutParams(120, 120).apply {
-                marginStart = 30
-                topMargin = 300
-            }
-
-            clipToOutline = true
-            outlineProvider = object : android.view.ViewOutlineProvider() {
-                override fun getOutline(v: View, outline: android.graphics.Outline) {
-                    outline.setRoundRect(0, 0, v.width, v.height, 60f)
-                }
+            setBackgroundColor(0xFF64B5F6.toInt())
+            setPadding(0, 0, 0, 0)
+        }
+        val lp = FrameLayout.LayoutParams(110, 110).apply {
+            leftMargin = 15
+            topMargin = statusBarHeight + 100
+        }
+        floatRobot.layoutParams = lp
+        floatRobot.clipToOutline = true
+        floatRobot.outlineProvider = object : ViewOutlineProvider() {
+            override fun getOutline(view: View, outline: android.graphics.Outline) {
+                outline.setOval(0, 0, view.width, view.height)
             }
         }
-        rootView.addView(floatAiBtn)
-
-        // 拖动逻辑
-        // 替换你原来的 floatAiBtn.setOnTouchListener
-        floatAiBtn.setOnTouchListener { v, event ->
+        floatRobot.setOnTouchListener { v, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
-                    lastX = event.rawX
-                    lastY = event.rawY
-                    // 记录按下的时间和位置，用于判断是否是点击
-                    v.tag = Pair(System.currentTimeMillis(), event.rawX to event.rawY)
+                    touchX = event.rawX
+                    touchY = event.rawY
                 }
                 MotionEvent.ACTION_MOVE -> {
-                    val dx = event.rawX - lastX
-                    val dy = event.rawY - lastY
-                    // 只有移动距离超过阈值才视为拖动
-                    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
-                        val left = (v.left + dx).toInt()
-                        val top = (v.top + dy).toInt()
-                        val right = left + v.width
-                        val bottom = top + v.height
-
-                        if (left > 0 && right < screenWidth && top > 0 && bottom < screenHeight) {
-                            v.layout(left, top, right, bottom)
-                        }
-                        lastX = event.rawX
-                        lastY = event.rawY
-                    }
+                    val dx = event.rawX - touchX
+                    val dy = event.rawY - touchY
+                    var newX = v.x + dx
+                    var newY = v.y + dy
+                    newX = newX.coerceIn(0f, (screenWidth - v.width).toFloat())
+                    newY = newY.coerceIn(statusBarHeight.toFloat(), (screenHeight - v.height - 100).toFloat())
+                    v.x = newX
+                    v.y = newY
+                    touchX = event.rawX
+                    touchY = event.rawY
                 }
             }
-            // 不消费事件，让系统继续传递给 onClick
             false
         }
-
-        // 点击跳转 AI 页面
-        floatAiBtn.setOnClickListener {
+        floatRobot.setOnClickListener {
             startActivity(Intent(this, AIActivity::class.java))
         }
-        // ========================================================================
+        decorView.addView(floatRobot)
 
-        // 用药提醒
-        findViewById<Button>(R.id.btn_medicine).setOnClickListener {
+        // 设置夜间休息闹钟（内部已做权限检查）
+        setNightRestAlarm()
+
+        // 功能入口
+        findViewById<android.widget.Button>(R.id.btn_medicine).setOnClickListener {
             startActivity(Intent(this, MedicineActivity::class.java))
         }
-        // 血压血糖记录
-        findViewById<Button>(R.id.btn_record).setOnClickListener {
+        findViewById<android.widget.Button>(R.id.btn_record).setOnClickListener {
             startActivity(Intent(this, RecordActivity::class.java))
         }
-        // 一键呼叫子女
-        findViewById<Button>(R.id.btn_call).setOnClickListener {
+        findViewById<android.widget.Button>(R.id.btn_call).setOnClickListener {
             startActivity(Intent(this, CallActivity::class.java))
         }
-        // 健康数据
-        findViewById<Button>(R.id.btn_data).setOnClickListener {
+        findViewById<android.widget.Button>(R.id.btn_data).setOnClickListener {
             startActivity(Intent(this, DataActivity::class.java))
         }
-        // 计步运动
-        findViewById<Button>(R.id.btn_step).setOnClickListener {
+        findViewById<android.widget.Button>(R.id.btn_step).setOnClickListener {
             startActivity(Intent(this, StepActivity::class.java))
         }
-        // 睡眠监测
-        findViewById<Button>(R.id.btn_sleep).setOnClickListener {
+        findViewById<android.widget.Button>(R.id.btn_sleep).setOnClickListener {
             startActivity(Intent(this, SleepActivity::class.java))
         }
-        // 个人中心
-        findViewById<Button>(R.id.btn_user).setOnClickListener {
+        findViewById<android.widget.Button>(R.id.btn_user).setOnClickListener {
             startActivity(Intent(this, UserActivity::class.java))
         }
-        // 设置
-        findViewById<Button>(R.id.btn_setting).setOnClickListener {
+        findViewById<android.widget.Button>(R.id.btn_setting).setOnClickListener {
             startActivity(Intent(this, SettingActivity::class.java))
         }
-        findViewById<Button>(R.id.btn_doctor_advice).setOnClickListener {
+        findViewById<android.widget.Button>(R.id.btn_doctor_advice).setOnClickListener {
             startActivity(Intent(this, DoctorAdviceActivity::class.java))
+        }
+    }
+
+    private fun setNightRestAlarm() {
+        // 精确闹钟权限检查
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            if (!alarmManager.canScheduleExactAlarms()) {
+                Toast.makeText(this, "需要“闹钟和提醒”权限才能准时休息提醒", Toast.LENGTH_LONG).show()
+                try {
+                    startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+                return
+            }
+        }
+
+        val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val intent = Intent(this, NightRestReceiver::class.java)
+        val pendingIntent = PendingIntent.getBroadcast(
+            this,
+            2001,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val triggerTime = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 23)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            if (timeInMillis <= System.currentTimeMillis()) {
+                add(Calendar.DAY_OF_MONTH, 1)
+            }
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            alarmManager.setAlarmClock(
+                AlarmManager.AlarmClockInfo(triggerTime.timeInMillis, null),
+                pendingIntent
+            )
+        } else {
+            alarmManager.setExact(AlarmManager.RTC_WAKEUP, triggerTime.timeInMillis, pendingIntent)
         }
     }
 }

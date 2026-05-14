@@ -8,7 +8,6 @@ import android.content.pm.PackageManager
 import android.telephony.SmsManager
 import android.util.Log
 import android.widget.Toast
-import com.itcast.lib.base1.AppPrefs
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -16,12 +15,12 @@ import java.util.Locale
 class WeeklyReportReceiver : BroadcastReceiver() {
 
     override fun onReceive(ctx: Context, intent: Intent?) {
-    val spSet = ctx.getSharedPreferences(AppPrefs.HEALTH_SETTING, Context.MODE_PRIVATE)
+        val spSet = ctx.getSharedPreferences("health_setting", Context.MODE_PRIVATE)
         val enabled = spSet.getBoolean("weekly_send_enabled", false)
         if (!enabled) return
 
         // 获取第一个子女号码
-    val spContact = ctx.getSharedPreferences(AppPrefs.CONTACT_DB, Context.MODE_PRIVATE)
+        val spContact = ctx.getSharedPreferences("contact_db", Context.MODE_PRIVATE)
         val contacts = spContact.getStringSet("phone_list", emptySet())?.toList() ?: emptyList()
         if (contacts.isEmpty()) return
 
@@ -47,7 +46,7 @@ class WeeklyReportReceiver : BroadcastReceiver() {
 
     // 生成周报内容
     private fun generateWeekReport(ctx: Context): String {
-    val sp = ctx.getSharedPreferences(AppPrefs.HEALTH_HISTORY, Context.MODE_PRIVATE)
+        val sp = ctx.getSharedPreferences("health_history", Context.MODE_PRIVATE)
         val df = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
         val cal = Calendar.getInstance()
         cal.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)

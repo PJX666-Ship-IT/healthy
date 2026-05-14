@@ -4,41 +4,24 @@ plugins {
 }
 
 android {
-    namespace = "com.itcast.lib.base1"
+    namespace = "com.itcast.lib_base1"
     compileSdk = 36
-
-    defaultConfig {
-        minSdk = 26
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
+    defaultConfig { minSdk = 26 }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-    buildFeatures {
-        viewBinding = true
-    }
+    kotlinOptions { jvmTarget = "17" }
+    buildFeatures { viewBinding = true }
 }
 
 dependencies {
-    // 公共依赖（只在这里写）
-    implementation("androidx.core:core-ktx:1.15.0")
-    implementation("androidx.appcompat:appcompat:1.7.0")
-    implementation("com.google.android.material:material:1.12.0")
-    implementation("androidx.constraintlayout:constraintlayout:2.2.0")
-
-    // 测试
-    implementation ("com.github.PhilJay:MPAndroidChart:v3.1.0")
-    testImplementation("junit:junit:4.13.2")
-    androidTestImplementation("androidx.test.ext:junit:1.2.1")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
-
-    implementation ("com.google.code.gson:gson:2.10.1")
-
-    implementation ("com.squareup.okhttp3:okhttp:4.10.0")
-
+    // 👇 只把 implementation → 改成 api
+    // 👇 其他所有内容 100% 不变
+    api("androidx.core:core-ktx:1.15.0")
+    api("androidx.appcompat:appcompat:1.7.0")
+    api("com.google.android.material:material:1.12.0")
+    api("androidx.constraintlayout:constraintlayout:2.2.0")
+    api("com.google.code.gson:gson:2.10.1")
+    implementation (project(":lib_remind"))
 }

@@ -1,10 +1,11 @@
-package com.itcast.lib.base1
+package com.itcast.lib_base1
 
-import java.io.Serializable
+import java.util.UUID
 
 data class Medicine(
-    var name: String,
-    var pillNum: String,
-    var timeList: MutableList<String>,
-    var desc: String
-) : Serializable
+    val id: String = UUID.randomUUID().toString(),
+    val name: String,
+    val pillNum: String,
+    val timeList: List<String>,
+    val desc: String
+)

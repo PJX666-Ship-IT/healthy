@@ -1,4 +1,4 @@
-package com.itcast.lib.base1
+package com.itcast.lib_base1
 
 import android.Manifest
 import android.app.NotificationChannel
@@ -12,7 +12,6 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
-import com.itcast.lib.base1.R
 
 class NotificationUtil(private val context: Context) {
 

@@ -14,7 +14,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Button
 import android.widget.Toast
-import com.itcast.lib.base1.AppPrefs
+import com.itcast.lib_base1.AppPrefs
 import com.itcast.module.health.R
 import org.json.JSONArray
 import java.util.Random

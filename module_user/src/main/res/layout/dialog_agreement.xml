@@ -4,35 +4,34 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="30dp"
-    android:gravity="center"
+    android:paddingTop="20dp"
+    android:paddingBottom="20dp"
+    android:paddingHorizontal="16dp"
     android:background="#f8f9fa">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="用户服务协议 &amp; 隐私政策"
-        android:autoSizeTextType="uniform"
-        android:autoSizeMinTextSize="16sp"
-        android:autoSizeMaxTextSize="34sp"
-        android:autoSizeStepGranularity="2sp"
         android:textStyle="bold"
-        android:textColor="#2c3e50"/>
+        android:textColor="#2c3e50"
+        android:textSize="22sp"
+        android:layout_gravity="center_horizontal"/>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="16dp"
         android:background="#ffffff"
-        android:padding="18dp">
+        android:padding="14dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="20sp"
             android:textColor="#333333"
-            android:lineSpacingMultiplier="1.3"
+            android:lineSpacingMultiplier="1.2"
             android:text="欢迎使用健康管理APP！
 本应用致力于为您提供健康数据记录、用药提醒、运动计步、睡眠监测、亲情关怀等服务。
 
@@ -64,16 +63,17 @@
 
     <Button
         android:id="@+id/btn_confirm"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:minWidth="180dp"
         android:minHeight="48dp"
-        android:paddingVertical="10dp"
         android:text="我知道了（3）"
-        android:textSize="18sp"
+        android:textSize="16sp"
         android:textStyle="bold"
         android:textColor="#ffffff"
         android:background="#999999"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="16dp"
+        android:layout_gravity="center_horizontal"
         android:enabled="false"/>
 
 </LinearLayout>

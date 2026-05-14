@@ -1,57 +1,76 @@
 package com.itcast.healthy
 
 import android.app.Service
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Handler
+import android.content.SharedPreferences
 import android.os.IBinder
-import android.os.Looper
-import android.os.PowerManager
-import com.itcast.lib_remind.NightRestReceiver
-import com.itcast.lib_remind.SleepStateReceiver
+import java.text.SimpleDateFormat
+import java.util.*
 
 class SleepMonitorService : Service() {
 
-    private lateinit var sleepReceiver: SleepStateReceiver
-    private var wakeLock: PowerManager.WakeLock? = null
-    private val handler = Handler(Looper.getMainLooper())
+    private var sleepStartTime = 0L
+    private lateinit var sp: SharedPreferences
 
-    private val checkTask = object : Runnable {
-        override fun run() {
-            val checkIntent = Intent(this@SleepMonitorService, NightRestReceiver::class.java)
-            sendBroadcast(checkIntent)
-            handler.postDelayed(this, 180000) // 3分钟后再次检测
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            when (intent?.action) {
+                Intent.ACTION_SCREEN_OFF -> {
+                    if (isNightTime()) {
+                        startSleep()
+                    }
+                }
+                Intent.ACTION_SCREEN_ON -> {
+                    stopSleep()
+                }
+            }
         }
     }
 
-    // Service的onCreate() 不能带参数！
     override fun onCreate() {
         super.onCreate()
-
-        // 申请部分唤醒锁，防止服务被系统休眠杀死
-        val powerMgr = getSystemService(POWER_SERVICE) as PowerManager
-        wakeLock = powerMgr.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "health:sleepLock")
-        wakeLock?.acquire()
-
-        // 注册屏幕开关广播，用于睡眠计时
-        sleepReceiver = SleepStateReceiver()
+        sp = getSharedPreferences("sleep_db", Context.MODE_PRIVATE)
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_OFF)
             addAction(Intent.ACTION_SCREEN_ON)
         }
-        registerReceiver(sleepReceiver, filter)
+        registerReceiver(screenReceiver, filter)
+    }
 
-        // 启动夜间休息检测
-        handler.post(checkTask)
+    private fun isNightTime(): Boolean {
+        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        return hour >= 20 || hour < 8
+    }
+
+    private fun startSleep() {
+        // 避免重复开始计时（如果已经开始则忽略）
+        if (sleepStartTime == 0L) {
+            sleepStartTime = System.currentTimeMillis()
+        }
+    }
+
+    private fun stopSleep() {
+        if (sleepStartTime > 0) {
+            val duration = System.currentTimeMillis() - sleepStartTime
+            saveSleepDuration(duration)
+            sleepStartTime = 0L
+        }
+    }
+
+    private fun saveSleepDuration(duration: Long) {
+        val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
+        val old = sp.getLong("sleep_$today", 0)
+        sp.edit().putLong("sleep_$today", old + duration).apply()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        // 清理资源，避免内存泄漏
-        unregisterReceiver(sleepReceiver)
-        wakeLock?.release()
-        handler.removeCallbacks(checkTask)
+        unregisterReceiver(screenReceiver)
+        stopSleep()
     }
 
-    override fun onBind(intent: Intent): IBinder? = null
+    override fun onBind(intent: Intent?): IBinder? = null
 }

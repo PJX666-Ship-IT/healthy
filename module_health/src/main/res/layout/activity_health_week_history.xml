@@ -5,81 +5,83 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="#f8f9fa"
-    android:padding="20dp">
+    android:paddingTop="80dp"
+    android:paddingBottom="20dp"
+    android:paddingHorizontal="20dp">
 
     <!-- 返回按钮 -->
-    <Button
-        android:id="@+id/btn_back"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:padding="8dp"
-        android:text="← 返回"
-        android:textSize="18sp"
-        android:textColor="#333333"
-        android:background="#f1f5f9"/>
+<Button
+android:id="@+id/btn_back"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:minHeight="48dp"
+android:padding="8dp"
+android:text="← 返回"
+android:textSize="18sp"
+android:textColor="#333333"
+android:background="#f1f5f9"/>
 
     <!-- 标题 -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="📜 每周健康数据"
-        android:autoSizeTextType="uniform"
-        android:autoSizeMinTextSize="16sp"
-        android:autoSizeMaxTextSize="40sp"
-        android:autoSizeStepGranularity="2sp"
-        android:textStyle="bold"
-        android:textColor="#2c3e50"
-        android:layout_marginTop="20dp"
-        android:layout_gravity="center_horizontal"/>
+<TextView
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="📜 每周健康数据"
+android:autoSizeTextType="uniform"
+android:autoSizeMinTextSize="16sp"
+android:autoSizeMaxTextSize="40sp"
+android:autoSizeStepGranularity="2sp"
+android:textStyle="bold"
+android:textColor="#2c3e50"
+android:layout_marginTop="20dp"
+android:layout_gravity="center_horizontal"/>
 
     <!-- 选择周按钮 -->
-    <Button
-        android:id="@+id/btn_choose_week"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="56dp"
-        android:paddingVertical="10dp"
-        android:text="选择需要查看的周数据"
-        android:textSize="20sp"
-        android:textColor="#ffffff"
-        android:background="#3498db"
-        android:layout_marginTop="16dp"/>
+<Button
+android:id="@+id/btn_choose_week"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:minHeight="56dp"
+android:paddingVertical="10dp"
+android:text="选择需要查看的周数据"
+android:textSize="20sp"
+android:textColor="#ffffff"
+android:background="#3498db"
+android:layout_marginTop="16dp"/>
 
     <!-- 当前周标题 -->
-    <TextView
-        android:id="@+id/tv_week_range"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="24sp"
-        android:textColor="#34495e"
-        android:layout_marginTop="12dp"
-        android:layout_gravity="center_horizontal"/>
+<TextView
+android:id="@+id/tv_week_range"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:textSize="24sp"
+android:textColor="#34495e"
+android:layout_marginTop="12dp"
+android:layout_gravity="center_horizontal"/>
 
     <!-- 数据展示区域 -->
-    <ScrollView
+<ScrollView
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginTop="20dp">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tv_data"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:padding="16dp">
-
-            <TextView
-                android:id="@+id/tv_data"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="24dp"
-                android:textSize="26sp"
-                android:textColor="#333333"
-                android:background="#ffffff"
-                android:minHeight="400dp"/>
-
-        </LinearLayout>
-    </ScrollView>
+        android:padding="24dp"
+        android:textSize="26sp"
+        android:textColor="#333333"
+        android:background="#ffffff"
+        android:minHeight="400dp"/>
 
 </LinearLayout>
+</ScrollView>
+
+    </LinearLayout>

@@ -1,10 +1,9 @@
-package com.itcast.lib.base1
+package com.itcast.lib_base1
 
 import android.app.Activity
 import android.os.Bundle
 import android.view.WindowManager
 import android.widget.Button
-import com.itcast.lib.base1.R
 
 class LowStepAlertActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {

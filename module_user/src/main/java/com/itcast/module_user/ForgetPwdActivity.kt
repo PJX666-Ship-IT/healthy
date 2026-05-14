@@ -6,7 +6,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
-import com.itcast.lib.base1.AppPrefs
+import com.itcast.lib_base1.AppPrefs
 
 class ForgetPwdActivity : Activity() {
     private lateinit var sp: SharedPreferences

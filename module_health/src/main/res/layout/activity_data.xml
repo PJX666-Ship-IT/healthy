@@ -5,113 +5,118 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="#f8f9fa"
-    android:padding="20dp">
+    android:paddingTop="80dp"
+    android:paddingBottom="20dp"
+    android:paddingHorizontal="20dp">
 
     <!-- 顶部：返回 + 历史记录 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginBottom="16dp">
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:orientation="horizontal"
+android:gravity="center_vertical"
+android:layout_marginBottom="16dp">
 
-        <Button
-            android:id="@+id/btn_back"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:text="← 返回"
-            android:textSize="20sp"
-            android:textColor="#333333"
-            android:background="#f1f5f9"/>
+<Button
+    android:id="@+id/btn_back"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minHeight="48dp"
+    android:text="← 返回"
+    android:textSize="20sp"
+    android:textColor="#333333"
+    android:background="#f1f5f9"/>
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1"/>
+<View
+    android:layout_width="0dp"
+    android:layout_height="0dp"
+    android:layout_weight="1"/>
 
-        <Button
-            android:id="@+id/btn_history"
-            android:layout_width="wrap_content"
-            android:layout_height="60dp"
-            android:text="历史记录"
-            android:textSize="22sp"
-            android:textColor="#ffffff"
-            android:background="#3498db"/>
+<Button
+    android:id="@+id/btn_history"
+    android:layout_width="wrap_content"
+    android:layout_height="60dp"
+    android:text="历史记录"
+    android:textSize="22sp"
+    android:textColor="#ffffff"
+    android:background="#3498db"/>
 
-    </LinearLayout>
+</LinearLayout>
 
     <!-- 内容区域 -->
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginTop="10dp">
+<ScrollView
+android:layout_width="match_parent"
+android:layout_height="0dp"
+android:layout_weight="1"
+android:layout_marginTop="10dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:padding="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="📊 本周健康数据"
-                android:autoSizeTextType="uniform"
-                android:autoSizeMinTextSize="16sp"
-                android:autoSizeMaxTextSize="36sp"
-                android:autoSizeStepGranularity="2sp"
-                android:textStyle="bold"
-                android:textColor="#2c3e50"
-                android:layout_marginBottom="30dp"/>
-
-            <TextView
-                android:id="@+id/tv_data"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="20sp"
-                android:textColor="#333333"
-                android:padding="24dp"
-                android:background="#ffffff"
-                android:minHeight="200dp"/>
-
-        </LinearLayout>
-    </ScrollView>
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="16dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="更新时间12：00，6：00，23：00"
-        android:textSize="20sp"/>
-    <!-- 底部：每周自动发送开关 -->
-    <LinearLayout
+        android:text="📊 本周健康数据"
+        android:textSize="20sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="16sp"
+        android:autoSizeMaxTextSize="36sp"
+        android:autoSizeStepGranularity="2sp"
+        android:textStyle="bold"
+        android:textColor="#2c3e50"
+        android:layout_marginBottom="30dp"/>
+
+    <TextView
+        android:id="@+id/tv_data"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginTop="20dp"
-        android:padding="16dp"
-        android:background="#f1f5f9">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="📩 每周自动发送健康周报给子女"
-            android:textSize="22sp"
-            android:textColor="#34495e"
-            android:layout_weight="1"/>
-
-        <ToggleButton
-            android:id="@+id/toggle_weekly_send"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="20sp"
-            android:textOn="已开启"
-            android:textOff="已关闭"
-            android:minWidth="100dp"/>
-
-    </LinearLayout>
+        android:textSize="20sp"
+        android:textColor="#333333"
+        android:padding="24dp"
+        android:background="#ffffff"
+        android:minHeight="200dp"/>
 
 </LinearLayout>
+</ScrollView>
+
+<TextView
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="更新时间 12:00 / 18:00 / 23:00"
+android:textSize="18sp"
+android:layout_marginTop="8dp"/>
+
+    <!-- 底部：每周自动发送开关 -->
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:orientation="horizontal"
+android:gravity="center_vertical"
+android:layout_marginTop="16dp"
+android:padding="16dp"
+android:background="#f1f5f9">
+
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="📩 每周自动发送健康周报给子女"
+    android:textSize="22sp"
+    android:textColor="#34495e"
+    android:layout_weight="1"/>
+
+<ToggleButton
+    android:id="@+id/toggle_weekly_send"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textSize="20sp"
+    android:textOn="已开启"
+    android:textOff="已关闭"
+    android:minWidth="100dp"/>
+
+</LinearLayout>
+
+    </LinearLayout>
