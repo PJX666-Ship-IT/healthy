@@ -88,10 +88,10 @@ class MedicineReceiver : BroadcastReceiver() {
                 vibrationPattern = longArrayOf(0, 500, 500, 500)
                 setBypassDnd(true)
 
-                // 设置自定义提示音（res/raw/reminder_ring_30s.mp3）
+                // 设置自定义铃声（res/raw/reminder_ring_30s.mp3）
                 val soundUri = Uri.parse("android.resource://${ctx.packageName}/raw/reminder_ring_30s")
                 val audioAttributes = AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ALARM)       // 闹钟用途，确保在静音/免打扰下也能响
+                    .setUsage(AudioAttributes.USAGE_ALARM)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                     .build()
                 setSound(soundUri, audioAttributes)
@@ -102,7 +102,7 @@ class MedicineReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        const val CHANNEL_ID = "medicine_reminder_channel"
+        const val CHANNEL_ID = "medicine_reminder_channel_v2"  // 修改渠道ID以强制重建
 
         fun generateAlarmId(medicineId: String, hour: Int, minute: Int): Int {
             return "med_${medicineId}_${hour}_${minute}".hashCode()

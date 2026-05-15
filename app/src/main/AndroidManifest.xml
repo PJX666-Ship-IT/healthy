@@ -141,7 +141,6 @@
         <receiver android:name="com.itcast.lib_remind.WeeklyReportReceiver" />
         <receiver android:name="com.itcast.lib_remind.StepCheckReceiver" />
         <receiver android:name="com.itcast.lib_remind.NightRestReceiver" />
-        <receiver android:name="com.itcast.lib_remind.SleepStateReceiver" />
         <receiver android:name="com.itcast.lib_remind.ReminderReceiver" />
 
         <activity android:name=".AIActivity" />
